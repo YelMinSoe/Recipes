@@ -3,12 +3,15 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma"; // your prisma client instance
 import { sendEmail } from "../../sendEmail";
 import { emailOTP } from "better-auth/plugins";
+import { nextCookies } from "better-auth/next-js";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql", // or "mysql", "sqlite", ...etc
   }),
+
   baseURL: process.env.BETTER_AUTH_URL,
+  //   trustedOrigins: [process.env.CLIENT_URL],
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
@@ -16,19 +19,7 @@ export const auth = betterAuth({
   emailVerification: {
     autoSignInAfterVerification: true,
   },
-  plugins: [
-    emailOTP({
-      sendVerificationOnSignUp: true,
-      allowedAttempts: 3,
-      expiresIn: 5 * 60,
-      storeOTP: "hashed",
-      sendVerificationOTP: async ({ email, otp, type }) => {
-        if (type === "email-verification") {
-          await sendEmail({ to: email, viewFileName: "email", otp });
-        }
-      },
-    }),
-  ],
+
   user: {
     additionalFields: {
       role: {
@@ -50,6 +41,21 @@ export const auth = betterAuth({
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      prompt: "select_account",
     },
   },
+  plugins: [
+    emailOTP({
+      sendVerificationOnSignUp: true,
+      allowedAttempts: 3,
+      expiresIn: 5 * 60,
+      storeOTP: "hashed",
+      sendVerificationOTP: async ({ email, otp, type }) => {
+        if (type === "email-verification") {
+          await sendEmail({ to: email, viewFileName: "email", otp });
+        }
+      },
+    }),
+    nextCookies(),
+  ],
 });
