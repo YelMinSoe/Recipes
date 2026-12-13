@@ -1,0 +1,35 @@
+import { body } from "express-validator";
+
+export const createRecipe = [
+  body("title", "Invalid title")
+    .trim()
+    .notEmpty()
+    .withMessage("Title is required")
+    .isString()
+    .withMessage("Title can not be numbers")
+    .isLength({ max: 200 })
+    .withMessage("Title must be less than 200 characters"),
+  body("content", "Invalid content")
+    .trim()
+    .notEmpty()
+    .withMessage("Content is required")
+    .isString()
+    .withMessage("Content can not be numbers")
+    .isLength({ max: 10000 })
+    .withMessage("Content is too long"),
+  body("ingredients", "Invalid ingredients")
+    .notEmpty()
+    .withMessage("Ingredients are required")
+    .toArray()
+    .isArray({ min: 1, max: 50 })
+    .withMessage("Ingredients must have 1 to 50 items"),
+
+  body("ingredients.*")
+    .isString()
+    .withMessage("Each ingredient cannot be numbers")
+    .trim()
+    .notEmpty()
+    .withMessage("Ingredient cannot be empty")
+    .isLength({ max: 100 })
+    .withMessage("Each ingredient must be at most 100 characters"),
+];

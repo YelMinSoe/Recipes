@@ -100,18 +100,19 @@ model Verification {
 
 // Customize models
 model Post {
-  id        String       @id @default(uuid())
-  title     String       @db.VarChar(150)
-  content   String
-  status    PostStatus   @default(ACTIVE)
-  authorId  String       @unique
-  author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
-  image     Image?
-  tags      PostOnTag[]
-  savedBy   PostOnSave[]
-  likedBy   PostOnLike[]
+  id          String       @id @default(uuid())
+  title       String       @db.VarChar(200)
+  content     String
+  ingredients String[]
+  status      PostStatus   @default(ACTIVE)
+  authorId    String
+  author      User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  image       Image?
+  tags        PostOnTag[]
+  savedBy     PostOnSave[]
+  likedBy     PostOnLike[]
 }
 
 model Tag {

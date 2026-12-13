@@ -1,13 +1,12 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Response, NextFunction } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 
 // Local imports
 import { auth } from "../lib/auth";
 import { errorResponse } from "../utils/errorResponse";
+import { CustomRequest } from "../types";
 // Types
-interface CustomRequest extends Request {
-  userId?: string;
-}
+
 export const authMiddleware = async (
   req: CustomRequest,
   res: Response,
@@ -16,6 +15,7 @@ export const authMiddleware = async (
   const session = await auth.api.getSession({
     headers: fromNodeHeaders(req.headers),
   });
+
   if (!session) {
     errorResponse(401, "Unauthorized! Please login first.");
   }

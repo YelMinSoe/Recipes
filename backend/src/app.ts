@@ -4,7 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 
 // Local imports
 import { auth } from "./lib/auth";
-import { any } from "better-auth";
+import routes from "./routes";
 
 export const app = express();
 
@@ -17,6 +17,9 @@ app.set("view engine", "ejs");
 
 // Middlewares
 app.use(express.json());
+
+// Routes
+app.use(routes);
 
 // Global error handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
