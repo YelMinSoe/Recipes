@@ -5,7 +5,7 @@ export type RecipeTypes = {
   content: string;
   ingredients: string[];
   authorId: string;
-  //   image: string;
+  imagePath: string; //Express.Multer.File;
 };
 
 export interface CustomRequest extends Request {

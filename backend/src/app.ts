@@ -1,6 +1,7 @@
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { toNodeHandler } from "better-auth/node";
+import morgan from "morgan";
 
 // Local imports
 import { auth } from "./lib/auth";
@@ -16,7 +17,7 @@ app.set("views", "./src/views");
 app.set("view engine", "ejs");
 
 // Middlewares
-app.use(express.json());
+app.use(express.json()).use(morgan("dev"));
 
 // Routes
 app.use(routes);

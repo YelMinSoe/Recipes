@@ -4,8 +4,12 @@ import { RecipeTypes } from "../types";
 
 export const RecipeRepos = {
   buildRecipe: async (recipeData: RecipeTypes) => {
+    const { imagePath, ...rest } = recipeData;
     return await prisma.post.create({
-      data: recipeData,
+      data: {
+        ...rest,
+        image: { create: { path: imagePath } },
+      },
     });
   },
 };
