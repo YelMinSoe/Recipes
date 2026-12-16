@@ -12,4 +12,9 @@ export const RecipeServices = {
     }
     return await RecipeRepos.buildRecipe(recipeData);
   },
+  getPost: async (id: string) => {
+    const recipe = await RecipeRepos.findRecipeById(id);
+    if (!recipe) errorResponse(404, "Post not found");
+    return await RecipeRepos.getPost(id);
+  },
 };

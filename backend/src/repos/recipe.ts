@@ -12,4 +12,18 @@ export const RecipeRepos = {
       },
     });
   },
+  getPostByPagination: async () => {
+    return await prisma.post.findMany({
+      take: 6,
+      orderBy: { createdAt: "desc" },
+    });
+  },
+  getPost: async (id: string) => {
+    return await prisma.post.findUnique({
+      where: { id },
+    });
+  },
+  findRecipeById: async (id: string) => {
+    return await prisma.post.findUnique({ where: { id } });
+  },
 };

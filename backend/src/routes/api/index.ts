@@ -10,5 +10,6 @@ router.post(
   upload.single("image"),
   ...RecipeControllers.createRecipe,
 );
+router.get("/:id", ...RecipeControllers.getPost);
 
 export default router;

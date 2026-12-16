@@ -4,19 +4,16 @@ import type { Request, Response, NextFunction } from "express";
 import { CustomRequest } from "../types";
 import { RecipeServices } from "../services/recipe";
 import { RecipeTypes } from "../types/index";
-import { createRecipe } from "../middlewares/validations/recipe";
+import { createRecipe, idValidator } from "../middlewares/validations/recipe";
 import { validationResult } from "express-validator";
 import { errorResponse } from "../utils/errorResponse";
+import { validate } from "../middlewares/validations/validate";
 
 export const RecipeControllers = {
   createRecipe: [
     createRecipe,
+    validate(),
     async (req: CustomRequest, res: Response, next: NextFunction) => {
-      const errors = validationResult(req).array({ onlyFirstError: true });
-      if (errors.length > 0) {
-        const message = errors[0].msg;
-        return next(errorResponse(400, message));
-      }
       const { title, content, ingredients } = req.body;
       const authorId = String(req.userId);
       const imagePath = req.file?.path ?? "";
@@ -32,6 +29,15 @@ export const RecipeControllers = {
         message: "Recipe created successfully",
         recipe,
       });
+    },
+  ],
+  getPost: [
+    idValidator,
+    validate(),
+    async (req: Request, res: Response, next: NextFunction) => {
+      const { id } = req.params;
+      const recipe = await RecipeServices.getPost(String(id));
+      res.status(200).json({ message: "Got one recipe by id", recipe });
     },
   ],
 };

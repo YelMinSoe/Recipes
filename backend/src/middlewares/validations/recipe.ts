@@ -1,4 +1,4 @@
-import { body } from "express-validator";
+import { body, param } from "express-validator";
 
 export const createRecipe = [
   body("title", "Invalid title")
@@ -33,3 +33,5 @@ export const createRecipe = [
     .isLength({ max: 100 })
     .withMessage("Each ingredient must be at most 100 characters"),
 ];
+
+export const idValidator = [param("id").isUUID().withMessage("Invalid ID")];
