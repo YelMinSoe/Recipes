@@ -16,6 +16,9 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 app.set("views", "./src/views");
 app.set("view engine", "ejs");
 
+// Statics
+app.use(express.static("upload"));
+
 // Middlewares
 app.use(express.json()).use(morgan("dev"));
 

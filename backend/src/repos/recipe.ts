@@ -1,5 +1,6 @@
 // Local imports
-import { prisma } from "../lib/prisma";
+
+import { prisma, prismaExt } from "../lib/prisma";
 import { RecipeTypes } from "../types";
 
 export const RecipeRepos = {
@@ -19,8 +20,25 @@ export const RecipeRepos = {
     });
   },
   getPost: async (id: string) => {
-    return await prisma.post.findUnique({
+    return await prismaExt.post.findUnique({
       where: { id },
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        ingredients: true,
+        author: {
+          select: {
+            name: true,
+          },
+        },
+        updatedAt: true,
+        image: {
+          select: {
+            path: true,
+          },
+        },
+      },
     });
   },
   findRecipeById: async (id: string) => {
