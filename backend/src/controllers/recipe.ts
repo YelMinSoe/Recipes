@@ -3,10 +3,12 @@ import type { Request, Response, NextFunction } from "express";
 // Local imports
 import { CustomRequest } from "../types";
 import { RecipeServices } from "../services/recipe";
-import { RecipeTypes } from "../types/index";
-import { createRecipe, idValidator } from "../middlewares/validations/recipe";
-import { validationResult } from "express-validator";
-import { errorResponse } from "../utils/errorResponse";
+import {
+  createRecipe,
+  idValidator,
+  recipeListValidator,
+} from "../middlewares/validations/recipe";
+
 import { validate } from "../middlewares/validations/validate";
 
 export const RecipeControllers = {
@@ -38,6 +40,22 @@ export const RecipeControllers = {
       const { id } = req.params;
       const recipe = await RecipeServices.getPost(String(id));
       res.status(200).json({ message: "Got one recipe by id", recipe });
+    },
+  ],
+  getPostList: [
+    recipeListValidator,
+    validate(),
+    async (req: Request, res: Response, next: NextFunction) => {
+      const limit = req.query.limit || 5;
+      const lastCursor = req.query.cursor;
+      const { recipes, hasNextPage, newCursor } =
+        await RecipeServices.getPostList(
+          +limit,
+          lastCursor ? String(lastCursor) : undefined,
+        );
+      res
+        .status(200)
+        .json({ message: "Got 5 recipes.", recipes, hasNextPage, newCursor });
     },
   ],
 };

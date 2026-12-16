@@ -13,10 +13,20 @@ export const RecipeRepos = {
       },
     });
   },
-  getPostByPagination: async () => {
+  getPostList: async (limit: number, lastCursor?: string) => {
     return await prisma.post.findMany({
-      take: 6,
-      orderBy: { createdAt: "desc" },
+      take: limit + 1,
+      skip: lastCursor ? 1 : 0,
+      cursor: lastCursor ? { id: lastCursor } : undefined,
+      select: {
+        id: true,
+        title: true,
+        image: {
+          select: { path: true },
+        },
+        updatedAt: true,
+      },
+      orderBy: { id: "asc" },
     });
   },
   getPost: async (id: string) => {

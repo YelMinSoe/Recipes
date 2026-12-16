@@ -17,4 +17,13 @@ export const RecipeServices = {
     if (!recipe) errorResponse(404, "Post not found");
     return await RecipeRepos.getPost(id);
   },
+  getPostList: async (limit: number, lastCursor?: string) => {
+    const recipes = await RecipeRepos.getPostList(limit, lastCursor);
+    const hasNextPage = recipes.length > limit;
+    if (hasNextPage) {
+      recipes.pop();
+    }
+    const newCursor = recipes[recipes.length - 1].id;
+    return { recipes, hasNextPage, newCursor };
+  },
 };

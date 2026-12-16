@@ -1,4 +1,4 @@
-import { body, param } from "express-validator";
+import { body, param, query } from "express-validator";
 
 export const createRecipe = [
   body("title", "Invalid title")
@@ -35,3 +35,8 @@ export const createRecipe = [
 ];
 
 export const idValidator = [param("id").isUUID().withMessage("Invalid ID")];
+
+export const recipeListValidator = [
+  query("cursor").isUUID().withMessage("Invalid cursor").optional(),
+  query("limit").isInt({ gt: 4 }).withMessage("Invalid limit").optional(),
+];

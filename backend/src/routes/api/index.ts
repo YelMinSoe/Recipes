@@ -11,5 +11,6 @@ router.post(
   ...RecipeControllers.createRecipe,
 );
 router.get("/:id", ...RecipeControllers.getPost);
+router.get("", ...RecipeControllers.getPostList);
 
 export default router;
