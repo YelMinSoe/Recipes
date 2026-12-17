@@ -80,10 +80,26 @@ export const idValidatorOnBody = [
     .notEmpty()
     .withMessage("Post id is required")
     .isUUID()
-    .withMessage("Invalid ID"),
+    .withMessage("Invalid id"),
 ];
 
 export const recipeListValidator = [
   query("cursor").isUUID().withMessage("Invalid cursor").optional(),
   query("limit").isInt({ gt: 4 }).withMessage("Invalid limit").optional(),
+];
+
+// Post on save
+export const postOnSaveValidator = [
+  body("postId")
+    .trim()
+    .notEmpty()
+    .withMessage("Post id is required")
+    .isUUID()
+    .withMessage("Invalid id"),
+  body("postOnSaveId")
+    .trim()
+    .notEmpty()
+    .withMessage("Post on save id is required")
+    .isUUID()
+    .withMessage("Invalid id"),
 ];

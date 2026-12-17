@@ -9,11 +9,9 @@ import {
   idValidatorOnBody,
   recipeListValidator,
   updateRecipe,
-} from "../middlewares/validations/recipe";
+} from "../middlewares/validations/rules";
 
 import { validate } from "../middlewares/validations/validate";
-import { string } from "better-auth";
-import { upload } from "../middlewares/upload";
 
 export const RecipeControllers = {
   createRecipe: [

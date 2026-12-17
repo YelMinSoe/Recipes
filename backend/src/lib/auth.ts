@@ -1,4 +1,4 @@
-import { betterAuth, email } from "better-auth";
+import { betterAuth, boolean, email } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma"; // your prisma client instance
 import { sendEmail } from "../../sendEmail";

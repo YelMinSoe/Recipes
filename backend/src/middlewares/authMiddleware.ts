@@ -5,7 +5,6 @@ import { fromNodeHeaders } from "better-auth/node";
 import { auth } from "../lib/auth";
 import { errorResponse } from "../utils/errorResponse";
 import { CustomRequest } from "../types";
-// Types
 
 export const authMiddleware = async (
   req: CustomRequest,
