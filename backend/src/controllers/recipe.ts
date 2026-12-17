@@ -6,11 +6,14 @@ import { RecipeServices } from "../services/recipe";
 import {
   createRecipe,
   idValidator,
+  idValidatorOnBody,
   recipeListValidator,
+  updateRecipe,
 } from "../middlewares/validations/recipe";
 
 import { validate } from "../middlewares/validations/validate";
 import { string } from "better-auth";
+import { upload } from "../middlewares/upload";
 
 export const RecipeControllers = {
   createRecipe: [
@@ -59,13 +62,14 @@ export const RecipeControllers = {
     },
   ],
   updatePost: [
-    createRecipe,
+    updateRecipe,
     validate(),
     async (req: CustomRequest, res: Response, next: NextFunction) => {
       const { postId, title, content, ingredients } = req.body;
       const userId = String(req.userId);
       const imagePath = req.file?.path;
 
+      console.log("it run");
       const recipe = await RecipeServices.updateRecipe(String(postId), userId, {
         title,
         content,
@@ -73,6 +77,16 @@ export const RecipeControllers = {
         imagePath,
       });
       res.status(200).json({ message: "Updated recipe", recipe });
+    },
+  ],
+  deletePost: [
+    idValidatorOnBody,
+    validate(),
+    async (req: CustomRequest, res: Response, next: NextFunction) => {
+      const { postId } = req.body;
+      const userId = req.userId;
+      await RecipeServices.deleteRecipe(postId, String(userId));
+      res.status(200).json({ message: "Deleted post successfully" });
     },
   ],
 };

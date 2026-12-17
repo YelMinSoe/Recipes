@@ -18,5 +18,6 @@ router.patch(
   upload.single("image"),
   ...RecipeControllers.updatePost,
 );
+router.delete("/drop", ...RecipeControllers.deletePost);
 
 export default router;

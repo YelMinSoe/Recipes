@@ -37,9 +37,16 @@ export const RecipeServices = {
   ) => {
     const recipe = await RecipeRepos.findRecipeById(id);
     if (!recipe) {
+      if (recipeData.imagePath) {
+        await fs.unlink(recipeData.imagePath).catch(console.error);
+      }
       throw errorResponse(404, "Recipe not found");
     }
     if (userId !== recipe?.authorId) {
+      if (recipeData.imagePath) {
+        await fs.unlink(recipeData.imagePath).catch(console.error);
+      }
+
       throw errorResponse(401, "Cannot update another user's post");
     }
     if (recipeData.imagePath && recipe.image?.path) {
@@ -51,10 +58,23 @@ export const RecipeServices = {
       } catch (error) {
         console.error("Failed to delete old image:", error);
       }
-      console.log(recipeData.imagePath);
-      console.log(recipe.image?.path);
     }
 
     return await RecipeRepos.updateRecipe(String(recipe?.id), recipeData);
+  },
+  deleteRecipe: async (id: string, userId: string) => {
+    const recipe = await RecipeRepos.findRecipeById(id);
+    if (userId !== recipe?.authorId) {
+      throw errorResponse(400, "Cannot delete another user's post");
+    }
+    await RecipeRepos.deleteRecipe(id);
+    if (recipe.image?.path) {
+      try {
+        await fs.unlink(path.resolve(process.cwd(), recipe.image?.path));
+        console.log(process.cwd());
+      } catch (error) {
+        console.log(error);
+      }
+    }
   },
 };

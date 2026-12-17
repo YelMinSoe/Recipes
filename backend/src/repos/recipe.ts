@@ -72,4 +72,9 @@ export const RecipeRepos = {
       },
     });
   },
+  deleteRecipe: async (id: string) => {
+    return await prisma.post.delete({
+      where: { id },
+    });
+  },
 };
