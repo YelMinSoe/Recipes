@@ -14,6 +14,7 @@ export type UpdateRecipeTypes = {
   ingredients: string[];
   imagePath?: string; //Express.Multer.File;
 };
+export type UserStatusTypes = "BANNED" | "ACTIVE";
 
 export interface CustomRequest extends Request {
   userId?: string;

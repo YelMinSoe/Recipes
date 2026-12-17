@@ -1,4 +1,5 @@
 import { body, param, query } from "express-validator";
+import { escape } from "node:querystring";
 
 export const createRecipe = [
   body("title", "Invalid title")
@@ -102,4 +103,19 @@ export const postOnSaveValidator = [
     .withMessage("Post on save id is required")
     .isUUID()
     .withMessage("Invalid id"),
+];
+
+// Admin
+export const modifyUserValidator = [
+  body("userId", "Inavalid user id.")
+    .trim()
+    .notEmpty()
+    .withMessage("User id is required.")
+    .escape(),
+  body("status")
+    .trim()
+    .notEmpty()
+    .withMessage("Status is required.")
+    .isIn(["BANNED", "ACTIVE"])
+    .withMessage("It can accept only BANNED or ACTIVE."),
 ];

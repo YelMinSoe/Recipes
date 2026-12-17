@@ -1,4 +1,4 @@
-import { betterAuth, boolean, email } from "better-auth";
+import { APIError, betterAuth, boolean, email } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma"; // your prisma client instance
 import { sendEmail } from "../../sendEmail";
@@ -44,8 +44,28 @@ export const auth = betterAuth({
       prompt: "select_account",
     },
   },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: {
+              userStatus: true,
+            },
+          });
+          if (user?.userStatus === "BANNED") {
+            throw new APIError("FORBIDDEN", {
+              message: "Your account is banned",
+            });
+          }
+        },
+      },
+    },
+  },
   plugins: [
     emailOTP({
+      overrideDefaultEmailVerification: true,
       sendVerificationOnSignUp: true,
       allowedAttempts: 3,
       expiresIn: 5 * 60,

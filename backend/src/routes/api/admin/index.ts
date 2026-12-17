@@ -1,8 +1,9 @@
 import express from "express";
-import { UserControllers } from "../../../controllers/admin/users";
+import { AdminUserControllers } from "../../../controllers/admin/users";
 
 const router = express.Router();
 
-router.get("/get-all-users", UserControllers.getAllUsers);
+router.get("/get-all-users", AdminUserControllers.getAllUsers);
+router.patch("/modify-user", ...AdminUserControllers.modifyUserByAdmin);
 
 export default router;
