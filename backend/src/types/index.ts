@@ -5,7 +5,14 @@ export type RecipeTypes = {
   content: string;
   ingredients: string[];
   authorId: string;
-  imagePath: string; //Express.Multer.File;
+  imagePath?: string; //Express.Multer.File;
+};
+
+export type UpdateRecipeTypes = {
+  title: string;
+  content: string;
+  ingredients: string[];
+  imagePath?: string; //Express.Multer.File;
 };
 
 export interface CustomRequest extends Request {

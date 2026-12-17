@@ -24,7 +24,7 @@ const fileFilter = (
   if (ALLOWED_TYPES.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(null, false);
+    cb(errorResponse(400, "ONLY JPEG, PNG, WEBP OR JPG ARE ALLOWED"), false);
   }
 };
 

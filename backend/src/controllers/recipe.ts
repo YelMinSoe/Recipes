@@ -10,6 +10,7 @@ import {
 } from "../middlewares/validations/recipe";
 
 import { validate } from "../middlewares/validations/validate";
+import { string } from "better-auth";
 
 export const RecipeControllers = {
   createRecipe: [
@@ -18,8 +19,7 @@ export const RecipeControllers = {
     async (req: CustomRequest, res: Response, next: NextFunction) => {
       const { title, content, ingredients } = req.body;
       const authorId = String(req.userId);
-      const imagePath = req.file?.path ?? "";
-      console.log(imagePath);
+      const imagePath = req.file?.path;
       const recipe = await RecipeServices.createRecipe({
         title,
         content,
@@ -55,7 +55,24 @@ export const RecipeControllers = {
         );
       res
         .status(200)
-        .json({ message: "Got 5 recipes.", recipes, hasNextPage, newCursor });
+        .json({ message: "Success", recipes, hasNextPage, newCursor });
+    },
+  ],
+  updatePost: [
+    createRecipe,
+    validate(),
+    async (req: CustomRequest, res: Response, next: NextFunction) => {
+      const { postId, title, content, ingredients } = req.body;
+      const userId = String(req.userId);
+      const imagePath = req.file?.path;
+
+      const recipe = await RecipeServices.updateRecipe(String(postId), userId, {
+        title,
+        content,
+        ingredients,
+        imagePath,
+      });
+      res.status(200).json({ message: "Updated recipe", recipe });
     },
   ],
 };

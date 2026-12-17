@@ -1,11 +1,15 @@
 // Local imports
 
 import { prisma, prismaExt } from "../lib/prisma";
-import { RecipeTypes } from "../types";
+import { RecipeTypes, UpdateRecipeTypes } from "../types";
+import { errorResponse } from "../utils/errorResponse";
 
 export const RecipeRepos = {
   buildRecipe: async (recipeData: RecipeTypes) => {
     const { imagePath, ...rest } = recipeData;
+    if (!imagePath) {
+      throw errorResponse(400, "Image is required");
+    }
     return await prisma.post.create({
       data: {
         ...rest,
@@ -14,7 +18,7 @@ export const RecipeRepos = {
     });
   },
   getPostList: async (limit: number, lastCursor?: string) => {
-    return await prisma.post.findMany({
+    return await prismaExt.post.findMany({
       take: limit + 1,
       skip: lastCursor ? 1 : 0,
       cursor: lastCursor ? { id: lastCursor } : undefined,
@@ -52,6 +56,20 @@ export const RecipeRepos = {
     });
   },
   findRecipeById: async (id: string) => {
-    return await prisma.post.findUnique({ where: { id } });
+    return await prisma.post.findUnique({
+      where: { id },
+      include: { image: true },
+    });
+  },
+  updateRecipe: async (id: string, recipeData: UpdateRecipeTypes) => {
+    const { imagePath, ...rest } = recipeData;
+
+    return await prisma.post.update({
+      where: { id },
+      data: {
+        ...rest,
+        ...(imagePath && { image: { update: { path: imagePath } } }), // two objects -> one object
+      },
+    });
   },
 };

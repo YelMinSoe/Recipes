@@ -1,15 +1,19 @@
+import fs from "node:fs/promises";
 import { RecipeRepos } from "../repos/recipe";
 import { UserRepo } from "../repos/user";
-import { RecipeTypes } from "../types";
+import { RecipeTypes, UpdateRecipeTypes } from "../types";
 import { errorResponse } from "../utils/errorResponse";
+import path from "node:path";
+import { join } from "../../generated/prisma/internal/prismaNamespace";
 
 export const RecipeServices = {
   createRecipe: async (recipeData: RecipeTypes) => {
-    const user = UserRepo.findUserById(recipeData.authorId);
+    const user = await UserRepo.findUserById(recipeData.authorId);
     if (!user) errorResponse(404, "Author not found");
     if (!recipeData.imagePath) {
-      errorResponse(400, "Only JPEG, PNG,JPG or WebP images are allowed");
+      throw errorResponse(400, "Image is required");
     }
+    console.log("Passed");
     return await RecipeRepos.buildRecipe(recipeData);
   },
   getPost: async (id: string) => {
@@ -25,5 +29,32 @@ export const RecipeServices = {
     }
     const newCursor = recipes[recipes.length - 1].id;
     return { recipes, hasNextPage, newCursor };
+  },
+  updateRecipe: async (
+    id: string,
+    userId: string,
+    recipeData: UpdateRecipeTypes,
+  ) => {
+    const recipe = await RecipeRepos.findRecipeById(id);
+    if (!recipe) {
+      throw errorResponse(404, "Recipe not found");
+    }
+    if (userId !== recipe?.authorId) {
+      throw errorResponse(401, "Cannot update another user's post");
+    }
+    if (recipeData.imagePath && recipe.image?.path) {
+      const oldPath = path.resolve(process.cwd(), recipe.image.path);
+
+      try {
+        await fs.unlink(oldPath);
+        console.log("Old image deleted successfully!");
+      } catch (error) {
+        console.error("Failed to delete old image:", error);
+      }
+      console.log(recipeData.imagePath);
+      console.log(recipe.image?.path);
+    }
+
+    return await RecipeRepos.updateRecipe(String(recipe?.id), recipeData);
   },
 };

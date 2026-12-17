@@ -13,4 +13,10 @@ router.post(
 router.get("/:id", ...RecipeControllers.getPost);
 router.get("", ...RecipeControllers.getPostList);
 
+router.patch(
+  "/modify",
+  upload.single("image"),
+  ...RecipeControllers.updatePost,
+);
+
 export default router;
