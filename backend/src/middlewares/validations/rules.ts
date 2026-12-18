@@ -119,3 +119,8 @@ export const modifyUserValidator = [
     .isIn(["BANNED", "ACTIVE"])
     .withMessage("It can accept only BANNED or ACTIVE."),
 ];
+export const getUserListValidator = [
+  query("cursor", "Invalid cursor").optional(),
+  query("limit").isInt({ gt: 9 }).withMessage("Invalid limit").optional(),
+  query("searchQuery", "Invalid search query").trim().optional().escape(),
+];
