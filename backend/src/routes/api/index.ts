@@ -2,27 +2,31 @@ import express from "express";
 import { RecipeControllers } from "../../controllers/recipe";
 import { upload } from "../../middlewares/upload";
 import { PostOnSaveControllers } from "../../controllers/postOnSave";
+import { ProfileControllers } from "../../controllers/profile";
 
 const router = express.Router();
 
 // Recipes
 router.post(
-  "/create",
+  "/recipes/create",
   upload.single("image"),
   ...RecipeControllers.createRecipe,
 );
-router.get("/:id", ...RecipeControllers.getPost);
-router.get("", ...RecipeControllers.getPostList);
+router.get("/recipes/:id", ...RecipeControllers.getPost);
+router.get("/recipes", ...RecipeControllers.getPostList);
 
 router.patch(
-  "/modify",
+  "/recipes/modify",
   upload.single("image"),
   ...RecipeControllers.updatePost,
 );
-router.delete("/drop", ...RecipeControllers.deletePost);
+router.delete("/recipes/drop", ...RecipeControllers.deletePost);
 
 // Post on save
-router.post("/save", ...PostOnSaveControllers.savePost);
-router.delete("/unsave", ...PostOnSaveControllers.unsavePost);
+router.post("/post-save/save", ...PostOnSaveControllers.savePost);
+router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
+
+// Profile
+router.post("/profile/build", ProfileControllers.build);
 
 export default router;

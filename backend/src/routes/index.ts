@@ -8,13 +8,14 @@ import { authorise } from "../middlewares/authorise";
 
 const router = express.Router();
 
-router.use("/api/users/recipes", authMiddleware, Routes);
-router.use("/api/users/post-save", authMiddleware, Routes);
 router.use(
   "/api/users/admin",
   authMiddleware,
   authorise(true, ["ADMIN"]),
   adminRoutes,
 );
+router.use("/api/users", authMiddleware, Routes);
+// router.use("/api/users", authMiddleware, Routes);
+// router.use("/api/users", authMiddleware, Routes);
 
 export default router;

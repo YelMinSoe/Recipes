@@ -1,7 +1,7 @@
 import { APIError, betterAuth, boolean, email } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma"; // your prisma client instance
-import { sendEmail } from "../../sendEmail";
+import { sendEmail } from "../utils/sendEmail";
 import { emailOTP } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 
