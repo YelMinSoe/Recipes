@@ -86,4 +86,14 @@ export const RecipeControllers = {
       res.status(200).json({ message: "Deleted post successfully" });
     },
   ],
+  getBuiltPostList: async (
+    req: CustomRequest,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    const authorId = String(req.userId);
+
+    const { formattedPosts } = await RecipeServices.getBuiltPostList(authorId);
+    res.status(200).json({ message: "Success", formattedPosts });
+  },
 };

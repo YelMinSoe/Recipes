@@ -7,14 +7,14 @@ import { ProfileControllers } from "../../controllers/profile";
 const router = express.Router();
 
 // Recipes
+router.get("/recipes", ...RecipeControllers.getPostList);
+router.get("/recipes/built-post-list", RecipeControllers.getBuiltPostList);
+router.get("/recipes/:id", ...RecipeControllers.getPost);
 router.post(
   "/recipes/create",
   upload.single("image"),
   ...RecipeControllers.createRecipe,
 );
-router.get("/recipes/:id", ...RecipeControllers.getPost);
-router.get("/recipes", ...RecipeControllers.getPostList);
-
 router.patch(
   "/recipes/modify",
   upload.single("image"),

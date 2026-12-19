@@ -5,6 +5,7 @@ import { RecipeTypes, UpdateRecipeTypes } from "../types";
 import { errorResponse } from "../utils/errorResponse";
 import path from "node:path";
 import { join } from "../../generated/prisma/internal/prismaNamespace";
+import moment from "moment";
 
 export const RecipeServices = {
   createRecipe: async (recipeData: RecipeTypes) => {
@@ -36,13 +37,15 @@ export const RecipeServices = {
     recipeData: UpdateRecipeTypes,
   ) => {
     const recipe = await RecipeRepos.findRecipeById(id);
+    const user = await UserRepo.findUserById(userId);
+    if (!user) errorResponse(404, "User not found!");
     if (!recipe) {
       if (recipeData.imagePath) {
         await fs.unlink(recipeData.imagePath).catch(console.error);
       }
       throw errorResponse(404, "Recipe not found");
     }
-    if (userId !== recipe?.authorId) {
+    if (user?.id !== recipe?.authorId) {
       if (recipeData.imagePath) {
         await fs.unlink(recipeData.imagePath).catch(console.error);
       }
@@ -74,5 +77,15 @@ export const RecipeServices = {
         console.log(error);
       }
     }
+  },
+  getBuiltPostList: async (authorId: string) => {
+    const user = await UserRepo.findUserById(authorId);
+    if (!user) errorResponse(404, "User not found!");
+    const posts = await RecipeRepos.getBuiltPostList(authorId);
+
+    const formattedPosts = posts.map(({ updatedAt, ...post }) => {
+      return { ...post, updatedAtFromNow: moment(updatedAt).fromNow() };
+    });
+    return { formattedPosts };
   },
 };

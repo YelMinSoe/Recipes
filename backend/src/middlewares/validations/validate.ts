@@ -8,6 +8,7 @@ export const validate = () => {
   return async (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req).array({ onlyFirstError: true });
     if (errors.length > 0) {
+      console.log("run");
       if (req.file) {
         try {
           await fs.unlink(req.file.path);

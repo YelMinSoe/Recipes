@@ -70,11 +70,22 @@ export const RecipeRepos = {
         ...rest,
         ...(imagePath && { image: { update: { path: imagePath } } }), // two objects -> one object
       },
+      omit: { authorId: true },
     });
   },
   deleteRecipe: async (id: string) => {
     return await prisma.post.delete({
       where: { id },
+    });
+  },
+  getBuiltPostList: async (authorId: string) => {
+    return prisma.post.findMany({
+      where: { authorId, status: "ACTIVE" },
+      omit: {
+        authorId: true,
+        ingredients: true,
+        createdAt: true,
+      },
     });
   },
 };
