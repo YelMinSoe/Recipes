@@ -139,3 +139,24 @@ export const builProfileValidator = [
     .isIn(["Male", "Female", "Other"])
     .withMessage("Invalid gender."),
 ];
+
+export const modifyProfile = [
+  body("profileId", "Invalid profile id")
+    .trim()
+    .notEmpty()
+    .withMessage("Profile id is required.")
+    .isUUID()
+    .escape(),
+  body("displayName", "Invalid display name.")
+    .trim()
+    .notEmpty()
+    .withMessage("Display name is required!")
+    .isLength({ min: 1, max: 50 })
+    .withMessage("Display name must be between 1 and 50 characters."),
+  body("gender", "Invalid gender.")
+    .trim()
+    .notEmpty()
+    .withMessage("Gender is required!")
+    .isIn(["Male", "Female", "Other"])
+    .withMessage("Invalid gender."),
+];

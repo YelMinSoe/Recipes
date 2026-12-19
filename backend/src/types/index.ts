@@ -19,3 +19,10 @@ export type UserStatusTypes = "BANNED" | "ACTIVE";
 export interface CustomRequest extends Request {
   userId?: string;
 }
+
+export type ProfileDataTypes = {
+  userId: string;
+  profileId: string;
+  displayName: string;
+  gender: string;
+};

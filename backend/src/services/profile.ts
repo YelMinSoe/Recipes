@@ -1,11 +1,12 @@
 import { ProfileRepos } from "../repos/profile";
 import { UserRepo } from "../repos/user";
+import { ProfileDataTypes } from "../types";
 import { errorResponse } from "../utils/errorResponse";
 
 export const ProfileServices = {
   build: async (userId: string, displayName: string, gender: string) => {
     const user = await UserRepo.findUserById(userId);
-    const profile = await ProfileRepos.getByUser(userId);
+    const profile = await ProfileRepos.getByUserId(userId);
     if (!user) {
       throw errorResponse(404, "User not found");
     }
@@ -22,5 +23,22 @@ export const ProfileServices = {
       );
     }
     return await ProfileRepos.build(userId, displayName, gender);
+  },
+  modify: async (profileData: ProfileDataTypes) => {
+    const user = await UserRepo.findUserById(profileData.userId);
+    const profile = await ProfileRepos.getByProfileId(profileData.profileId);
+    if (!user) {
+      throw errorResponse(404, "User not found");
+    }
+    if (!profile) {
+      throw errorResponse(400, "Profile not found.");
+    }
+    if (user.id !== profile?.userId) {
+      throw errorResponse(
+        403,
+        "You are not authorized to perform this action.",
+      );
+    }
+    return await ProfileRepos.modify(profileData);
   },
 };

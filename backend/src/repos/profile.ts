@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma";
+import { ProfileDataTypes } from "../types";
 
 export const ProfileRepos = {
   build: async (userId: string, displayName: string, gender: string) => {
@@ -6,9 +7,21 @@ export const ProfileRepos = {
       data: { userId, displayName, gender },
     });
   },
-  getByUser: async (userId: string) => {
+  getByUserId: async (userId: string) => {
     return await prisma.profile.findUnique({
       where: { userId },
+    });
+  },
+  getByProfileId: async (profileId: string) => {
+    return await prisma.profile.findUnique({
+      where: { id: profileId },
+    });
+  },
+  modify: async (profileData: ProfileDataTypes) => {
+    const { userId, profileId, ...updateData } = profileData;
+    return await prisma.profile.update({
+      where: { id: profileId, userId },
+      data: updateData,
     });
   },
 };
