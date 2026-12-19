@@ -27,6 +27,7 @@ router.post("/post-save/save", ...PostOnSaveControllers.savePost);
 router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
 
 // Profile
+router.get("/profile", ...ProfileControllers.getByUserId);
 router.post("/profile/build", ...ProfileControllers.build);
 router.patch("/profile/modify", ...ProfileControllers.modify);
 

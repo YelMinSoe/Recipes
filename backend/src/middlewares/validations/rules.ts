@@ -160,3 +160,11 @@ export const modifyProfile = [
     .isIn(["Male", "Female", "Other"])
     .withMessage("Invalid gender."),
 ];
+export const getByUserId = [
+  body("profileId", "Invalid profile id")
+    .trim()
+    .notEmpty()
+    .withMessage("Profile id is required.")
+    .isUUID()
+    .escape(),
+];

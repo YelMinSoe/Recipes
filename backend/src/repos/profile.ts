@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma";
+import { prisma, prismaExt } from "../lib/prisma";
 import { ProfileDataTypes } from "../types";
 
 export const ProfileRepos = {
@@ -10,6 +10,7 @@ export const ProfileRepos = {
   getByUserId: async (userId: string) => {
     return await prisma.profile.findUnique({
       where: { userId },
+      omit: { userId: true },
     });
   },
   getByProfileId: async (profileId: string) => {

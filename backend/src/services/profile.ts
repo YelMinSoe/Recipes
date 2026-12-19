@@ -1,3 +1,4 @@
+import moment from "moment";
 import { ProfileRepos } from "../repos/profile";
 import { UserRepo } from "../repos/user";
 import { ProfileDataTypes } from "../types";
@@ -40,5 +41,28 @@ export const ProfileServices = {
       );
     }
     return await ProfileRepos.modify(profileData);
+  },
+  getByUserId: async (userId: string, profileId: string) => {
+    const user = await UserRepo.findUserById(userId);
+    const profile = await ProfileRepos.getByProfileId(profileId);
+    if (!user) {
+      throw errorResponse(404, "User not found");
+    }
+    if (!profile) {
+      throw errorResponse(400, "Profile not found.");
+    }
+    if (user.id !== profile.userId) {
+      throw errorResponse(
+        403,
+        "You are not authorized to perform this action.",
+      );
+    }
+    const userProfile = await ProfileRepos.getByUserId(userId);
+    if (!userProfile) {
+      throw errorResponse(400, "Profile not found.");
+    }
+    const { updatedAt, ...profileData } = userProfile;
+    const updatedAtFromNow = moment(userProfile.updatedAt).fromNow();
+    return { profileData, updatedAtFromNow };
   },
 };
