@@ -67,7 +67,6 @@ export const RecipeControllers = {
       const userId = String(req.userId);
       const imagePath = req.file?.path;
 
-      console.log("it run");
       const recipe = await RecipeServices.updateRecipe(String(postId), userId, {
         title,
         content,

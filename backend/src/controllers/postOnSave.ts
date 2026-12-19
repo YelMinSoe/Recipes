@@ -14,7 +14,6 @@ export const PostOnSaveControllers = {
     async (req: CustomRequest, res: Response, next: NextFunction) => {
       const { postId } = req.body;
       const userId = req.userId;
-      console.log(userId);
       await PostOnSaveServices.savePost(postId, String(userId));
       res.status(200).json({ message: "Saved post" });
     },
@@ -29,4 +28,13 @@ export const PostOnSaveControllers = {
       res.status(200).json({ message: "Unsaved post" });
     },
   ],
+  getSavedPostList: async (
+    req: CustomRequest,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    const userId = String(req.userId);
+    const savedPosts = await PostOnSaveServices.getSavedPostList(userId);
+    res.status(200).json({ message: "Success", savedPosts });
+  },
 };

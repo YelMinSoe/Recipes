@@ -17,9 +17,10 @@ export const PostOnSaveRepos = {
   findPostOnSaveById: async (id: string) => {
     return await prisma.postOnSave.findUnique({ where: { id } });
   },
-  // findPostOnSaveByUserId: async (userId: string) => {
-  //   return await prisma.postOnSave.findMany({
-  //     where: { userId },
-  //   });
-  // },
+  getSavedPostList: async (userId: string) => {
+    return await prisma.postOnSave.findMany({
+      where: { userId },
+      omit: { userId: true },
+    });
+  },
 };

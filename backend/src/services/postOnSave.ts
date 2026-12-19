@@ -36,4 +36,11 @@ export const PostOnSaveServices = {
     }
     return await PostOnSaveRepos.unsavePost(postOnSave.id);
   },
+  getSavedPostList: async (userId: string) => {
+    const user = await UserRepo.findUserById(userId);
+    if (!user) {
+      throw errorResponse(404, "User not found");
+    }
+    return await PostOnSaveRepos.getSavedPostList(user.id);
+  },
 };

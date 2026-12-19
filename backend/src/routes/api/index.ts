@@ -25,6 +25,7 @@ router.delete("/recipes/drop", ...RecipeControllers.deletePost);
 // Post on save
 router.post("/post-save/save", ...PostOnSaveControllers.savePost);
 router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
+router.get("/post-save/get-posts-list", PostOnSaveControllers.getSavedPostList);
 
 // Profile
 router.get("/profile", ...ProfileControllers.getByUserId);

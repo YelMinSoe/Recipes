@@ -13,7 +13,7 @@ export const RecipeServices = {
     if (!recipeData.imagePath) {
       throw errorResponse(400, "Image is required");
     }
-    console.log("Passed");
+
     return await RecipeRepos.buildRecipe(recipeData);
   },
   getPost: async (id: string) => {
@@ -54,7 +54,6 @@ export const RecipeServices = {
 
       try {
         await fs.unlink(oldPath);
-        console.log("Old image deleted successfully!");
       } catch (error) {
         console.error("Failed to delete old image:", error);
       }
@@ -71,7 +70,6 @@ export const RecipeServices = {
     if (recipe.image?.path) {
       try {
         await fs.unlink(path.resolve(process.cwd(), recipe.image?.path));
-        console.log(process.cwd());
       } catch (error) {
         console.log(error);
       }
