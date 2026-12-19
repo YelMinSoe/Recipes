@@ -23,6 +23,12 @@ export const ProfileRepos = {
     return await prisma.profile.update({
       where: { id: profileId, userId },
       data: updateData,
+      omit: { userId: true },
+    });
+  },
+  drop: async (userId: string, profileId: string) => {
+    return await prisma.profile.delete({
+      where: { id: profileId, userId },
     });
   },
 };

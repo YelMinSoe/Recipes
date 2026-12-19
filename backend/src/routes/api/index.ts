@@ -30,5 +30,6 @@ router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
 router.get("/profile", ...ProfileControllers.getByUserId);
 router.post("/profile/build", ...ProfileControllers.build);
 router.patch("/profile/modify", ...ProfileControllers.modify);
+router.delete("/profile/drop", ...ProfileControllers.drop);
 
 export default router;

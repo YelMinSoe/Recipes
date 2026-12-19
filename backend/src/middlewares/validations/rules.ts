@@ -168,3 +168,11 @@ export const getByUserId = [
     .isUUID()
     .escape(),
 ];
+export const drop = [
+  body("profileId", "Invalid profile id")
+    .trim()
+    .notEmpty()
+    .withMessage("Profile id is required.")
+    .isUUID()
+    .escape(),
+];

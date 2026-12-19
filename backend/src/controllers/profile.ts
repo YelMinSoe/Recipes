@@ -4,6 +4,7 @@ import { CustomRequest } from "../types";
 import { ProfileServices } from "../services/profile";
 import {
   builProfileValidator,
+  drop,
   getByUserId,
   modifyProfile,
 } from "../middlewares/validations/rules";
@@ -50,6 +51,16 @@ export const ProfileControllers = {
       res
         .status(200)
         .json({ message: "Success", profileData, updatedAtFromNow });
+    },
+  ],
+  drop: [
+    drop,
+    validate(),
+    async (req: CustomRequest, res: Response) => {
+      const userId = String(req.userId);
+      const { profileId } = req.body;
+      await ProfileServices.drop(userId, profileId);
+      res.status(200).json({ message: "Deleted successfully." });
     },
   ],
 };
