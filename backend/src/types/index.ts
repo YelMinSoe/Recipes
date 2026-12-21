@@ -5,6 +5,7 @@ export type RecipeTypes = {
   content: string;
   ingredients: string[];
   authorId: string;
+  status: "PENDING" | "PUBLISH" | "DRAFT";
   imagePath?: string; //Express.Multer.File;
 };
 

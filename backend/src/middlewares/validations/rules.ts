@@ -33,6 +33,11 @@ export const createRecipe = [
     .withMessage("Ingredient cannot be empty")
     .isLength({ max: 100 })
     .withMessage("Each ingredient must be at most 100 characters"),
+  body("status", "Invalid status")
+    .trim()
+    .isIn(["PENDING", "PUBLISH", "DRAFT"])
+    .withMessage("It can accept only PENDING or PUBLISH or DRAFT. ")
+    .optional(),
 ];
 export const updateRecipe = [
   body("postId")

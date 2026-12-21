@@ -88,4 +88,12 @@ export const RecipeServices = {
     });
     return { formattedPosts };
   },
+  // saveDraft: async (recipeData: RecipeTypes) => {
+  //   const user = await UserRepo.findUserById(recipeData.authorId);
+  //   if (!user) errorResponse(404, "Author not found");
+  //   if (!recipeData.imagePath) {
+  //     throw errorResponse(400, "Image is required");
+  //   }
+  //   return await RecipeRepos.saveDraft(recipeData);
+  // },
 };

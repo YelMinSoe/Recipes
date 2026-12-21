@@ -23,9 +23,10 @@ enum UserStatus {
 }
 
 enum PostStatus {
-  ACTIVE
-  BANNED
+  PENDING
+  PUBLISH
   DRAFT
+  BANNED
 }
 
 // Better model
@@ -106,7 +107,7 @@ model Post {
   title       String       @db.VarChar(200)
   content     String
   ingredients String[]
-  status      PostStatus   @default(ACTIVE)
+  status      PostStatus   @default(PENDING)
   authorId    String
   author      User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
   createdAt   DateTime     @default(now())

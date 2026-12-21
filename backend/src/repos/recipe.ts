@@ -6,13 +6,14 @@ import { errorResponse } from "../utils/errorResponse";
 
 export const RecipeRepos = {
   buildRecipe: async (recipeData: RecipeTypes) => {
-    const { imagePath, ...rest } = recipeData;
+    const { imagePath, status = "PENDING", ...rest } = recipeData;
     if (!imagePath) {
       throw errorResponse(400, "Image is required");
     }
     return await prisma.post.create({
       data: {
         ...rest,
+        status,
         image: { create: { path: imagePath } },
       },
     });
@@ -80,7 +81,7 @@ export const RecipeRepos = {
   },
   getBuiltPostList: async (authorId: string) => {
     return prisma.post.findMany({
-      where: { authorId, status: "ACTIVE" },
+      where: { authorId, status: "PUBLISH" },
       omit: {
         authorId: true,
         ingredients: true,
@@ -88,4 +89,17 @@ export const RecipeRepos = {
       },
     });
   },
+  // saveDraft: async (recipeData: RecipeTypes) => {
+  //   const { imagePath, ...rest } = recipeData;
+  //   if (!imagePath) {
+  //     throw errorResponse(400, "Image is required");
+  //   }
+  //   return await prisma.post.create({
+  //     data: {
+  //       ...rest,
+  //       status: "DRAFT",
+  //       image: { create: { path: imagePath } },
+  //     },
+  //   });
+  // },
 };

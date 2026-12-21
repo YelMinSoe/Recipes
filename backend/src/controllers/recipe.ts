@@ -21,17 +21,48 @@ export const RecipeControllers = {
       const { title, content, ingredients } = req.body;
       const authorId = String(req.userId);
       const imagePath = req.file?.path;
-      const recipe = await RecipeServices.createRecipe({
+      const status = req.body.status || "PENDING";
+      const post = await RecipeServices.createRecipe({
         title,
         content,
         ingredients,
         authorId,
         imagePath,
+        status,
       });
       res.status(201).json({
-        message: "Recipe created successfully",
-        recipe,
+        message:
+          post.status === "PENDING"
+            ? "Created successfully."
+            : post.status === "DRAFT"
+              ? "Saved to draft successfully."
+              : "Published successfully.",
       });
+      // const publish = await RecipeServices.createRecipe({
+      //   title,
+      //   content,
+      //   ingredients,
+      //   authorId,
+      //   imagePath,
+      //   status
+      // });
+      // const draft = await RecipeServices.createRecipe({
+      //   title,
+      //   content,
+      //   ingredients,
+      //   authorId,
+      //   imagePath,
+      //   status
+      // });
+      // if (pending) {
+      //   return res.status(201).json({ message: "Success." });
+      // }
+      // if (publish) {
+      //   return res.status(201).json({ message: "Success." });
+      // }
+      // if (draft) {
+      //   return res.status(201).json({ message: "Success." });
+      // }
     },
   ],
   getPost: [
@@ -96,4 +127,21 @@ export const RecipeControllers = {
     const { formattedPosts } = await RecipeServices.getBuiltPostList(authorId);
     res.status(200).json({ message: "Success", formattedPosts });
   },
+  // saveDraft: [
+  //   createRecipe,
+  //   validate(),
+  //   async (req: CustomRequest, res: Response, next: NextFunction) => {
+  //     const { title, content, ingredients } = req.body;
+  //     const authorId = String(req.userId);
+  //     const imagePath = req.file?.path;
+  //     await RecipeServices.createRecipe({
+  //       title,
+  //       content,
+  //       ingredients,
+  //       authorId,
+  //       imagePath,
+  //     });
+  //     res.status(201).json({ message: "Saved into draft post." });
+  //   },
+  // ],
 };
