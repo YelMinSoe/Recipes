@@ -77,6 +77,11 @@ export const updateRecipe = [
     .withMessage("Ingredient cannot be empty")
     .isLength({ max: 100 })
     .withMessage("Each ingredient must be at most 100 characters"),
+  body("status", "Invalid status")
+    .trim()
+    .isIn(["PENDING", "PUBLISH", "DRAFT"])
+    .withMessage("It can accept only PENDING or PUBLISH or DRAFT. ")
+    .optional(),
 ];
 
 export const idValidator = [param("id").isUUID().withMessage("Invalid ID")];
@@ -100,12 +105,6 @@ export const postOnSaveValidator = [
     .trim()
     .notEmpty()
     .withMessage("Post id is required")
-    .isUUID()
-    .withMessage("Invalid id"),
-  body("postOnSaveId")
-    .trim()
-    .notEmpty()
-    .withMessage("Post on save id is required")
     .isUUID()
     .withMessage("Invalid id"),
 ];
@@ -180,4 +179,21 @@ export const drop = [
     .withMessage("Profile id is required.")
     .isUUID()
     .escape(),
+];
+
+export const like = [
+  body("postId")
+    .trim()
+    .notEmpty()
+    .withMessage("Post id is required")
+    .isUUID()
+    .withMessage("Invalid id"),
+];
+export const unlike = [
+  body("postId")
+    .trim()
+    .notEmpty()
+    .withMessage("Post id is required")
+    .isUUID()
+    .withMessage("Invalid id"),
 ];

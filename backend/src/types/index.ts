@@ -13,6 +13,7 @@ export type UpdateRecipeTypes = {
   title: string;
   content: string;
   ingredients: string[];
+  status: "PENDING" | "PUBLISH" | "DRAFT";
   imagePath?: string; //Express.Multer.File;
 };
 export type UserStatusTypes = "BANNED" | "ACTIVE";

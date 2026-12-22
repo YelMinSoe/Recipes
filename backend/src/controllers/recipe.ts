@@ -97,12 +97,14 @@ export const RecipeControllers = {
       const { postId, title, content, ingredients } = req.body;
       const userId = String(req.userId);
       const imagePath = req.file?.path;
+      const status = req.body.status;
 
       const recipe = await RecipeServices.updateRecipe(String(postId), userId, {
         title,
         content,
         ingredients,
         imagePath,
+        status,
       });
       res.status(200).json({ message: "Updated recipe", recipe });
     },

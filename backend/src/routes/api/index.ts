@@ -3,6 +3,7 @@ import { RecipeControllers } from "../../controllers/recipe";
 import { upload } from "../../middlewares/upload";
 import { PostOnSaveControllers } from "../../controllers/postOnSave";
 import { ProfileControllers } from "../../controllers/profile";
+import { PostOnLikeControllers } from "../../controllers/postOnLike";
 
 const router = express.Router();
 
@@ -23,10 +24,13 @@ router.patch(
 router.delete("/recipes/drop", ...RecipeControllers.deletePost);
 
 // Post on save
+router.get("/post-save/get-posts-list", PostOnSaveControllers.getSavedPostList);
 router.post("/post-save/save", ...PostOnSaveControllers.savePost);
 router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
-router.get("/post-save/get-posts-list", PostOnSaveControllers.getSavedPostList);
 
+// Post on like
+router.post("/post-like/like", ...PostOnLikeControllers.like);
+router.delete("/post-like/unlike", ...PostOnLikeControllers.unlike);
 // Profile
 router.get("/profile", ...ProfileControllers.getByUserId);
 router.post("/profile/build", ...ProfileControllers.build);

@@ -15,24 +15,31 @@ export const PostOnSaveServices = {
     if (!post) {
       throw errorResponse(404, "Post not found");
     }
+    if (
+      post.status === "DRAFT" ||
+      post.status === "PENDING" ||
+      post.status === "BANNED"
+    ) {
+      throw errorResponse(400, "It is not allowed to save the post");
+    }
     if (savedPost) {
       throw errorResponse(400, "Cannot save on saved post");
     }
 
     return await PostOnSaveRepos.savePost(post.id, user.id);
   },
-  unsavePost: async (id: string, postId: string, userId: string) => {
-    const postOnSave = await PostOnSaveRepos.findPostOnSaveById(id);
+  unsavePost: async (postId: string, userId: string) => {
     const user = await UserRepo.findUserById(userId);
     const post = await RecipeRepos.findRecipeById(postId);
-    if (!postOnSave) {
-      throw errorResponse(404, "Not found post on save");
-    }
     if (!user) {
       throw errorResponse(404, "User not found");
     }
     if (!post) {
       throw errorResponse(404, "Post not found");
+    }
+    const postOnSave = await PostOnSaveRepos.findSavedPost(post.id, user.id);
+    if (!postOnSave) {
+      throw errorResponse(404, "Saved post not found!");
     }
     return await PostOnSaveRepos.unsavePost(postOnSave.id);
   },

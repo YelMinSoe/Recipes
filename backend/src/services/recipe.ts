@@ -61,6 +61,7 @@ export const RecipeServices = {
         console.error("Failed to delete old image:", error);
       }
     }
+    // const previousStatus = recipe.status;
 
     return await RecipeRepos.updateRecipe(String(recipe?.id), recipeData);
   },

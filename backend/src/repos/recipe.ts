@@ -23,9 +23,12 @@ export const RecipeRepos = {
       take: limit + 1,
       skip: lastCursor ? 1 : 0,
       cursor: lastCursor ? { id: lastCursor } : undefined,
+      where: { status: "PUBLISH" },
       select: {
         id: true,
         title: true,
+        content: true,
+        ingredients: true,
         image: {
           select: { path: true },
         },

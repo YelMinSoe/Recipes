@@ -22,9 +22,9 @@ export const PostOnSaveControllers = {
     postOnSaveValidator,
     validate(),
     async (req: CustomRequest, res: Response, next: NextFunction) => {
-      const { postOnSaveId, postId } = req.body;
+      const { postId } = req.body;
       const userId = String(req.userId);
-      await PostOnSaveServices.unsavePost(postOnSaveId, postId, userId);
+      await PostOnSaveServices.unsavePost(postId, userId);
       res.status(200).json({ message: "Unsaved post" });
     },
   ],
