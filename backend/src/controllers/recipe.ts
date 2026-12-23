@@ -138,21 +138,4 @@ export const RecipeControllers = {
         .json({ message: "Success", formattedPosts, hasNextPage, newCursor });
     },
   ],
-  // saveDraft: [
-  //   createRecipe,
-  //   validate(),
-  //   async (req: CustomRequest, res: Response, next: NextFunction) => {
-  //     const { title, content, ingredients } = req.body;
-  //     const authorId = String(req.userId);
-  //     const imagePath = req.file?.path;
-  //     await RecipeServices.createRecipe({
-  //       title,
-  //       content,
-  //       ingredients,
-  //       authorId,
-  //       imagePath,
-  //     });
-  //     res.status(201).json({ message: "Saved into draft post." });
-  //   },
-  // ],
 };

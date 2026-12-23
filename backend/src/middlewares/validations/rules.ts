@@ -128,10 +128,17 @@ export const modifyUserValidator = [
 ];
 export const getUserListValidator = [
   query("cursor", "Invalid cursor").optional(),
-  query("limit").isInt({ gt: 9 }).withMessage("Invalid limit").optional(),
-  query("searchQuery", "Invalid search query").trim().optional().escape(),
+  query("limit").optional().isInt({ gt: 9 }).withMessage("Invalid limit"),
+  query("searchQuery", "Invalid search query").optional().trim().escape(),
 ];
-
+export const getPostListValidator = [
+  query("cursor", "Invalid cursor").optional(),
+  query("limit")
+    .optional()
+    .isInt({ min: 10, max: 20 })
+    .withMessage("Invalid limit"),
+  query("searchQuery", "Invalid search query").optional().trim().escape(),
+];
 export const builProfileValidator = [
   body("displayName", "Invalid display name.")
     .trim()

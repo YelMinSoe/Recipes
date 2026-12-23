@@ -14,15 +14,15 @@ export const AdminUserControllers = {
     validate(),
     async (req: CustomRequest, res: Response, next: NextFunction) => {
       const limit = req.query.limit || 10;
-      const lastCursor = String(req.query.cursor);
-      const searchQuery = String(req.query.searchQuery ?? "");
+      const lastCursor = req.query.cursor;
+      const searchQuery = req.query.searchQuery;
       const userId = String(req.userId);
       const { users, hasNextPage, newCursor } =
         await AdminUserServices.getUserList(
           +limit,
-          lastCursor,
-          searchQuery,
-          userId,
+          lastCursor ? String(lastCursor) : "",
+          searchQuery ? String(searchQuery) : "",
+          String(userId),
         );
 
       res.status(200).json({
