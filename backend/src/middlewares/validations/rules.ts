@@ -207,3 +207,17 @@ export const unlike = [
     .isUUID()
     .withMessage("Invalid id"),
 ];
+
+export const modifyStatus = [
+  body("postId", "Inavalid post id.")
+    .trim()
+    .notEmpty()
+    .withMessage("Post id is required.")
+    .escape(),
+  body("status")
+    .trim()
+    .notEmpty()
+    .withMessage("Status is required.")
+    .isIn(["BANNED", "PUBLISH"])
+    .withMessage("It can accept only BANNED or PUBLISH."),
+];

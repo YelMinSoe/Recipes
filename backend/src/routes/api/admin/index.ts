@@ -9,5 +9,6 @@ router.patch("/modify-user", ...AdminUserControllers.modifyUserByAdmin);
 
 // posts
 router.get("/get-all-posts", ...PostControllers.allPostList);
+router.post("/modify-post", ...PostControllers.modifyStatus);
 
 export default router;

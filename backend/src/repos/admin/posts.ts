@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma";
+import { PostStatusTypes } from "../../types";
 
 export const PostRepos = {
   allPostList: async (
@@ -11,8 +12,12 @@ export const PostRepos = {
       skip: lastCursor ? 1 : 0,
       cursor: lastCursor ? { id: lastCursor } : undefined,
       where: searchQuery
-        ? { title: { contains: searchQuery, mode: "insensitive" } }
-        : {},
+        ? {
+            title: { contains: searchQuery, mode: "insensitive" },
+            status: "PUBLISH",
+          }
+        : { status: "PUBLISH" },
+
       select: {
         id: true,
         title: true,
@@ -20,6 +25,12 @@ export const PostRepos = {
         status: true,
         updatedAt: true,
       },
+    });
+  },
+  modifyStatus: async (postId: string, status: PostStatusTypes) => {
+    return await prisma.post.update({
+      where: { id: postId },
+      data: { status },
     });
   },
 };
