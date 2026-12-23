@@ -9,7 +9,7 @@ const router = express.Router();
 
 // Recipes
 router.get("/recipes", ...RecipeControllers.getPostList);
-router.get("/recipes/built-post-list", RecipeControllers.getBuiltPostList);
+router.get("/recipes/built-post-list", ...RecipeControllers.getBuiltPostList);
 router.get("/recipes/:id", ...RecipeControllers.getPost);
 router.post(
   "/recipes/create",
