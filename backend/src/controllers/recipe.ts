@@ -125,9 +125,14 @@ export const RecipeControllers = {
     next: NextFunction,
   ) => {
     const authorId = String(req.userId);
+    const limit = req.query.limit || 5;
+    const lastCursor = String(req.query.lastCursor);
 
-    const { formattedPosts } = await RecipeServices.getBuiltPostList(authorId);
-    res.status(200).json({ message: "Success", formattedPosts });
+    const { formattedPosts, hasNextPage, newCursor } =
+      await RecipeServices.getBuiltPostList(authorId, +limit, lastCursor);
+    res
+      .status(200)
+      .json({ message: "Success", formattedPosts, hasNextPage, newCursor });
   },
   // saveDraft: [
   //   createRecipe,

@@ -79,15 +79,26 @@ export const RecipeServices = {
       }
     }
   },
-  getBuiltPostList: async (authorId: string) => {
+  getBuiltPostList: async (
+    authorId: string,
+    limit: number,
+    lastCursor: string,
+  ) => {
     const user = await UserRepo.findUserById(authorId);
     if (!user) errorResponse(404, "User not found!");
-    const posts = await RecipeRepos.getBuiltPostList(authorId);
 
+    const posts = await RecipeRepos.getBuiltPostList(
+      user!.id,
+      limit,
+      lastCursor,
+    );
+    const hasNextPage = posts.length > limit;
+    if (hasNextPage) posts.pop();
+    const newCursor = posts[posts.length - 1].id;
     const formattedPosts = posts.map(({ updatedAt, ...post }) => {
       return { ...post, updatedAtFromNow: moment(updatedAt).fromNow() };
     });
-    return { formattedPosts };
+    return { formattedPosts, hasNextPage, newCursor };
   },
   // saveDraft: async (recipeData: RecipeTypes) => {
   //   const user = await UserRepo.findUserById(recipeData.authorId);

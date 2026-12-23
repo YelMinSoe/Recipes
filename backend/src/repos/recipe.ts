@@ -82,13 +82,22 @@ export const RecipeRepos = {
       where: { id },
     });
   },
-  getBuiltPostList: async (authorId: string) => {
+  getBuiltPostList: async (
+    authorId: string,
+    limit: number,
+    lastCursor: string,
+  ) => {
     return prisma.post.findMany({
-      where: { authorId, status: "PUBLISH" },
-      omit: {
-        authorId: true,
-        ingredients: true,
-        createdAt: true,
+      take: limit + 1,
+      skip: lastCursor ? 1 : 0,
+      cursor: lastCursor ? { id: lastCursor } : undefined,
+      where: { authorId },
+      select: {
+        id: true,
+        title: true,
+        status: true,
+        updatedAt: true,
+        image: { select: { path: true } },
       },
     });
   },
