@@ -18,4 +18,7 @@ export const PostOnLikeRepos = {
   totalLike: async () => {
     return await prisma.postOnLike.count();
   },
+  getLikedPost: async (userId: string) => {
+    return await prisma.postOnLike.findMany({ where: { userId } });
+  },
 };

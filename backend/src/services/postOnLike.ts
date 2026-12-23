@@ -52,4 +52,11 @@ export const PostOnLikeServices = {
   totalLike: async () => {
     return await PostOnLikeRepos.totalLike();
   },
+  getLikedPost: async (userId: string) => {
+    const user = await UserRepo.findUserById(userId);
+    if (!user) {
+      throw errorResponse(404, "User not found!");
+    }
+    return await PostOnLikeRepos.getLikedPost(user.id);
+  },
 };

@@ -30,6 +30,7 @@ router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
 
 // Post on like
 router.get("/post-like/total-like", PostOnLikeControllers.totalLike);
+router.get("/post-like/liked-post", PostOnLikeControllers.getLikedPost);
 router.post("/post-like/like", ...PostOnLikeControllers.like);
 router.delete("/post-like/unlike", ...PostOnLikeControllers.unlike);
 
