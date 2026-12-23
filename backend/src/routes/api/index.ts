@@ -29,8 +29,10 @@ router.post("/post-save/save", ...PostOnSaveControllers.savePost);
 router.delete("/post-save/unsave", ...PostOnSaveControllers.unsavePost);
 
 // Post on like
+router.get("/post-like/total-like", PostOnLikeControllers.totalLike);
 router.post("/post-like/like", ...PostOnLikeControllers.like);
 router.delete("/post-like/unlike", ...PostOnLikeControllers.unlike);
+
 // Profile
 router.get("/profile", ...ProfileControllers.getByUserId);
 router.post("/profile/build", ...ProfileControllers.build);

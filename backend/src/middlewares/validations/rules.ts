@@ -95,8 +95,11 @@ export const idValidatorOnBody = [
 ];
 
 export const recipeListValidator = [
-  query("cursor").isUUID().withMessage("Invalid cursor").optional(),
-  query("limit").isInt({ gt: 4 }).withMessage("Invalid limit").optional(),
+  query("cursor").optional().isUUID().withMessage("Invalid cursor"),
+  query("limit")
+    .optional()
+    .isInt({ min: 5, max: 20 })
+    .withMessage("Invalid limit"),
 ];
 
 // Post on save

@@ -49,4 +49,7 @@ export const PostOnLikeServices = {
     }
     return await PostOnLikeRepos.unlike(likedPost?.id);
   },
+  totalLike: async () => {
+    return await PostOnLikeRepos.totalLike();
+  },
 };

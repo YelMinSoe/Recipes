@@ -1,4 +1,4 @@
-import { Response } from "express";
+import { Response, Request } from "express";
 import { CustomRequest } from "../types";
 import { PostOnLikeServices } from "../services/postOnLike";
 import { like, unlike } from "../middlewares/validations/rules";
@@ -28,4 +28,8 @@ export const PostOnLikeControllers = {
       res.status(201).json({ message: "Unliked successfully" });
     },
   ],
+  totalLike: async (_: Request, res: Response) => {
+    const totalCountLike = await PostOnLikeServices.totalLike();
+    res.status(200).json({ message: "Success", totalCountLike });
+  },
 };

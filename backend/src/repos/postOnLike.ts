@@ -15,4 +15,7 @@ export const PostOnLikeRepos = {
   findById: async (id: string) => {
     return await prisma.postOnLike.findUnique({ where: { id } });
   },
+  totalLike: async () => {
+    return await prisma.postOnLike.count();
+  },
 };
