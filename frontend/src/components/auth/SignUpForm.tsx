@@ -27,9 +27,14 @@ import { authClient } from "@/lib/auth-client"
 import { Icons } from "../icons/icon"
 import { AxiosError } from "axios"
 
+import { useAuthStore } from "@/store/authStore"
+
 const signUpSchema = z.object({
   name: z.string().trim().nonempty("Full name is required!"),
-  email: z.email("Email format is invalid").nonempty("Email is required!"),
+  email: z.email({
+    error: "Email format is invalid",
+  }),
+
   password: z.string().trim().nonempty("Password is required!"),
   confirmPassword: z.string().trim().nonempty("Confirm password is required!"),
 })
@@ -39,6 +44,7 @@ type SignUpType = z.infer<typeof signUpSchema>
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const [confirmPassErr, setConfirmPassErr] = useState("")
+  const { setEmailAndStatus } = useAuthStore()
   const navigate = useNavigate()
   const {
     register,
@@ -62,7 +68,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     }
 
     try {
-      const { error } = await authClient.signUp.email({
+      const { data, error } = await authClient.signUp.email({
         name: values.name,
         email: values.email,
         password: values.password,
@@ -76,7 +82,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         return
       }
       setConfirmPassErr("")
-      navigate("/verify-otp")
+      setEmailAndStatus(data.user.email, "verifyOtp")
+      navigate("/signup/verify-otp")
     } catch (error) {
       if (error instanceof AxiosError) {
         return toast.add({
@@ -160,9 +167,12 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 <Field>
                   <Button type="submit" disabled={isSubmitting}>
                     {isSubmitting ? (
-                      <Icons.loading className="animate-spin" />
+                      <>
+                        <Icons.loading className="animate-spin" />
+                        <span>Requesting...</span>
+                      </>
                     ) : (
-                      "Create Account"
+                      "Request OTP"
                     )}
                   </Button>
                   <Button variant="outline" type="button">

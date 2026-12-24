@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { Controller, useForm } from "react-hook-form"
+import { AxiosError } from "axios"
 
 // Local imports
 import { REGEXP_ONLY_DIGITS } from "input-otp"
@@ -12,6 +13,10 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "../ui/button"
 import { Icons } from "../icons/icon"
+import { authClient } from "@/lib/auth-client"
+import { useAuthStore } from "../../store/authStore"
+import { toast } from "../ui/toast"
+import { useNavigate } from "react-router"
 
 const otpSchema = z.object({
   otp: z
@@ -21,7 +26,11 @@ const otpSchema = z.object({
 })
 // type
 type OtpInputType = z.infer<typeof otpSchema>
+
 export function OtpForm() {
+  const { email, clearEmail } = useAuthStore()
+  const navigate = useNavigate()
+
   const {
     control,
     handleSubmit,
@@ -32,54 +41,45 @@ export function OtpForm() {
       otp: "",
     },
   })
-  const onSubmit = (data: OtpInputType) => {
-    console.log(data)
+  console.log(email)
+  const onSubmit = async (values: OtpInputType) => {
+    try {
+      const { error } = await authClient.emailOtp.verifyEmail({
+        email: String(email),
+        otp: values.otp,
+      })
+      if (error) {
+        toast.add({
+          type: "error",
+          description: error.message || "Verification failed!",
+        })
+        return
+      }
+      toast.add({
+        type: "success",
+        description: "Created account successfully.",
+      })
+      clearEmail()
+
+      navigate("/")
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return toast.add({
+          type: "error",
+          description:
+            error.response?.data.message ||
+            error.message ||
+            "OTP verification failed!",
+        })
+      }
+      return toast.add({
+        type: "error",
+        description: "Something went wrong",
+      })
+    }
   }
   return (
-    // <div className="flex h-screen w-full items-center justify-center">
-    //   <form
-    //     onSubmit={handleSubmit(onSubmit)}
-    //     className="flex w-2/3 flex-col items-center justify-center rounded-xl border bg-card p-8 shadow-xl md:w-1/4"
-    //   >
-    //     {errors.otp && (
-    //       <FieldError className="my-2">{errors.otp.message}</FieldError>
-    //     )}
-    //     <Field className="mb-2 w-fit">
-    //       <Controller
-    //         name="otp"
-    //         control={control}
-    //         render={({ field }) => (
-    //           <InputOTP
-    //             id="digits-only"
-    //             maxLength={6}
-    //             pattern={REGEXP_ONLY_DIGITS}
-    //             value={field.value}
-    //             onChange={field.onChange}
-    //             onBlur={field.onBlur}
-    //           >
-    //             <InputOTPGroup className="w-full">
-    //               <InputOTPSlot index={0} />
-    //               <InputOTPSlot index={1} />
-    //               <InputOTPSlot index={2} />
-    //               <InputOTPSlot index={3} />
-    //               <InputOTPSlot index={4} />
-    //               <InputOTPSlot index={5} />
-    //             </InputOTPGroup>
-    //           </InputOTP>
-    //         )}
-    //       />
-    //     </Field>
-    //     <FieldDescription className="mt-2">
-    //       Please enter one-time password sent to your email
-    //     </FieldDescription>
-
-    //     <Button type="submit" className="w-full text-center">
-    //       Submit
-    //     </Button>
-    //   </form>
-    // </div>
-
-    <div className="flex min-h-screen w-full items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center p-4">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex w-full max-w-md flex-col items-center rounded-2xl border bg-card/95 p-8 shadow-2xl backdrop-blur-md sm:p-10"
@@ -156,7 +156,14 @@ export function OtpForm() {
           className="mt-7 h-11 w-full font-semibold"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Verifying..." : "Verify email"}
+          {isSubmitting ? (
+            <>
+              <Icons.loading className="animate-spin" />
+              <span>Verifying...</span>
+            </>
+          ) : (
+            "Verify email"
+          )}
         </Button>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">

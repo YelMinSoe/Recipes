@@ -4,7 +4,7 @@ import { createBrowserRouter } from "react-router"
 import Home, { homeLoader } from "./pages/Home"
 import SignUp from "./pages/auth/SignUp"
 import SignIn from "./pages/auth/SignIn"
-import Otp from "./pages/auth/Otp"
+import Otp, { verifyOtpLoader } from "./pages/auth/Otp"
 import SignUpBg from "./components/layouts/SignUpBg"
 
 export const router = createBrowserRouter([
@@ -19,6 +19,7 @@ export const router = createBrowserRouter([
       {
         path: "verify-otp",
         Component: Otp,
+        loader: verifyOtpLoader,
       },
     ],
   },
