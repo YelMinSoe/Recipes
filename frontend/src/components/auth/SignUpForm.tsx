@@ -19,7 +19,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { useState } from "react"
 import PasswordInput from "./PasswordInput"
 import { toast } from "../ui/toast"
@@ -39,6 +39,7 @@ type SignUpType = z.infer<typeof signUpSchema>
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const [confirmPassErr, setConfirmPassErr] = useState("")
+  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -66,6 +67,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         email: values.email,
         password: values.password,
       })
+
       if (error) {
         toast.add({
           type: "error",
@@ -74,6 +76,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         return
       }
       setConfirmPassErr("")
+      navigate("/verify-otp")
     } catch (error) {
       if (error instanceof AxiosError) {
         return toast.add({

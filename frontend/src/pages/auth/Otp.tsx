@@ -1,7 +1,8 @@
+import { OtpForm } from "@/components/auth/OtpForm"
 import React from "react"
 
 const Otp = () => {
-  return <div>Otp</div>
+  return <OtpForm />
 }
 
 export default Otp
