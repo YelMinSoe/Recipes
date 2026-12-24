@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
+// import { createAuthClient } from "better-auth/client"
 
 // Local imports
 import { Button } from "@/components/ui/button"
@@ -21,6 +22,10 @@ import { Input } from "@/components/ui/input"
 import { Link } from "react-router"
 import { useState } from "react"
 import PasswordInput from "./PasswordInput"
+import { toast } from "../ui/toast"
+import { authClient } from "@/lib/auth-client"
+import { Icons } from "../icons/icon"
+import { AxiosError } from "axios"
 
 const signUpSchema = z.object({
   name: z.string().trim().nonempty("Full name is required!"),
@@ -37,7 +42,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignUpType>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -49,12 +54,41 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   })
 
   //   On submit
-  const onSubmit = (data: SignUpType) => {
-    if (data.password !== data.confirmPassword) {
+  const onSubmit = async (values: SignUpType) => {
+    if (values.password !== values.confirmPassword) {
       setConfirmPassErr("Password and confirm password do not match!")
       return
     }
-    console.log(data)
+
+    try {
+      const { error } = await authClient.signUp.email({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+      })
+      if (error) {
+        toast.add({
+          type: "error",
+          description: error.message,
+        })
+        return
+      }
+      setConfirmPassErr("")
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return toast.add({
+          type: "error",
+          description:
+            error.response?.data.message ||
+            error.message ||
+            "Account creation failed.",
+        })
+      }
+      return toast.add({
+        type: "error",
+        description: "Somthing went wrong.",
+      })
+    }
   }
   return (
     <div className="w-full md:w-1/2">
@@ -121,7 +155,13 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               </Field>
               <FieldGroup>
                 <Field>
-                  <Button type="submit">Create Account</Button>
+                  <Button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <Icons.loading className="animate-spin" />
+                    ) : (
+                      "Create Account"
+                    )}
+                  </Button>
                   <Button variant="outline" type="button">
                     Sign up with Google
                   </Button>

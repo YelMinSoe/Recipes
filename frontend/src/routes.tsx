@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router"
 
 // Local imports
-import Home from "./pages/Home"
+import Home, { homeLoader } from "./pages/Home"
 import SignUp from "./pages/auth/SignUp"
 import SignIn from "./pages/auth/SignIn"
 import Otp from "./pages/auth/Otp"
@@ -22,5 +22,6 @@ export const router = createBrowserRouter([
   {
     path: "/",
     Component: Home,
+    loader: homeLoader,
   },
 ])
