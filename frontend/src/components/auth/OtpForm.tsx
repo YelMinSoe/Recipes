@@ -28,7 +28,7 @@ const otpSchema = z.object({
 type OtpInputType = z.infer<typeof otpSchema>
 
 export function OtpForm() {
-  const { email, clearEmail } = useAuthStore()
+  const { email, clearAuth } = useAuthStore()
   const navigate = useNavigate()
 
   const {
@@ -52,7 +52,7 @@ export function OtpForm() {
         return toast.error(error.message || "Verification failed!")
       }
       toast.success("Created account successfully.")
-      clearEmail()
+      clearAuth()
       navigate("/")
     } catch (error) {
       if (error instanceof AxiosError) {

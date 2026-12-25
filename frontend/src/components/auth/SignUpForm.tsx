@@ -44,7 +44,7 @@ type SignUpType = z.infer<typeof signUpSchema>
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const [confirmPassErr, setConfirmPassErr] = useState("")
-  const { setEmailAndStatus } = useAuthStore()
+  const { setAuth } = useAuthStore()
   const navigate = useNavigate()
   const {
     register,
@@ -78,7 +78,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         return toast.error(error.message)
       }
       setConfirmPassErr("")
-      setEmailAndStatus(data.user.email, "verifyOtp")
+      setAuth(data.user.email, "verifyOtp")
       navigate("/signup/verify-otp")
     } catch (error) {
       if (error instanceof AxiosError) {

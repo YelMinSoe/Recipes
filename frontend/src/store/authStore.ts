@@ -2,30 +2,33 @@ import { create } from "zustand"
 import { immer } from "zustand/middleware/immer"
 import { persist, createJSONStorage } from "zustand/middleware"
 
-export type Status = "verifyOtp" | "none"
+export type Status = "verifyOtp" | "none" | "resetPassword"
 type State = {
   email: string | null
   status: Status
+  otp?: string | null
 }
 type Action = {
-  setEmailAndStatus: (email: string, status: Status) => void
-  clearEmail: () => void
+  setAuth: (email: string, status: Status, otp?: string) => void
+  clearAuth: () => void
 }
 const initialState: State = {
   email: null,
   status: "none",
+  otp: null,
 }
 
 export const useAuthStore = create<State & Action>()(
   persist(
     immer((set) => ({
       ...initialState,
-      setEmailAndStatus: (email, status) =>
+      setAuth: (email, status, otp) =>
         set((state) => {
           state.email = email
           state.status = status
+          state.otp = otp
         }),
-      clearEmail: () => set(initialState),
+      clearAuth: () => set(initialState),
     })),
     { name: "auth", storage: createJSONStorage(() => sessionStorage) }
   )
