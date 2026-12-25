@@ -66,7 +66,9 @@ export function ForgetPasswordForm({
       navigate("/forget-password/verify-otp")
     } catch (error) {
       if (error instanceof AxiosError) {
-        return toast.error(error.response?.data.message || "Sign in Failed")
+        return toast.error(
+          error.response?.data.message || "Reset password failed"
+        )
       }
       return toast.error("Somethind went wrong.")
     }
@@ -107,7 +109,7 @@ export function ForgetPasswordForm({
                   >
                     {isSubmitting ? (
                       <>
-                        <Icons.loading />
+                        <Icons.loading className="animate-spin" />
                         Requesting ...
                       </>
                     ) : (
