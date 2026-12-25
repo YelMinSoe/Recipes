@@ -4,6 +4,7 @@ import { prisma } from "./prisma"; // your prisma client instance
 import { sendEmail } from "../utils/sendEmail";
 import { emailOTP } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
+import { resetPassword } from "better-auth/api";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -72,7 +73,19 @@ export const auth = betterAuth({
       storeOTP: "hashed",
       sendVerificationOTP: async ({ email, otp, type }) => {
         if (type === "email-verification") {
-          await sendEmail({ to: email, viewFileName: "email", otp });
+          await sendEmail({
+            to: email,
+            subject: "Verify your email",
+            viewFileName: "email",
+            otp,
+          });
+        } else if (type === "forget-password") {
+          await sendEmail({
+            to: email,
+            subject: "Reset your password",
+            viewFileName: "email",
+            otp,
+          });
         }
       },
     }),

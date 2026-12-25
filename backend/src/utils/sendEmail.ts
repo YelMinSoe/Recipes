@@ -6,9 +6,11 @@ import path from "node:path";
 export const sendEmail = async ({
   to,
   viewFileName,
+  subject,
   otp,
 }: {
   to: string;
+  subject: string;
   viewFileName: string;
   otp: string;
 }) => {
@@ -30,7 +32,7 @@ export const sendEmail = async ({
     await transport.sendMail({
       from: "recipes_team@gmail",
       to,
-      subject: "Email Verifying",
+      subject,
       html: dataString,
     });
   } catch (error) {
