@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input"
 import { Link, useNavigate } from "react-router"
 import { useState } from "react"
 import PasswordInput from "./PasswordInput"
-import { toast } from "../ui/toast"
+import { toast } from "sonner"
 import { authClient } from "@/lib/auth-client"
 import { Icons } from "../icons/icon"
 import { AxiosError } from "axios"
@@ -75,29 +75,20 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
       })
 
       if (error) {
-        toast.add({
-          type: "error",
-          description: error.message,
-        })
-        return
+        return toast.error(error.message)
       }
       setConfirmPassErr("")
       setEmailAndStatus(data.user.email, "verifyOtp")
       navigate("/signup/verify-otp")
     } catch (error) {
       if (error instanceof AxiosError) {
-        return toast.add({
-          type: "error",
-          description:
-            error.response?.data.message ||
+        return toast.error(
+          error.response?.data.message ||
             error.message ||
-            "Account creation failed.",
-        })
+            "Account creation failed."
+        )
       }
-      return toast.add({
-        type: "error",
-        description: "Somthing went wrong.",
-      })
+      return toast.error("Somthing went wrong.")
     }
   }
 

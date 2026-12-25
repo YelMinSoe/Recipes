@@ -15,7 +15,7 @@ import { Button } from "../ui/button"
 import { Icons } from "../icons/icon"
 import { authClient } from "@/lib/auth-client"
 import { useAuthStore } from "../../store/authStore"
-import { toast } from "../ui/toast"
+import { toast } from "sonner"
 import { useNavigate } from "react-router"
 
 const otpSchema = z.object({
@@ -49,33 +49,20 @@ export function OtpForm() {
         otp: values.otp,
       })
       if (error) {
-        toast.add({
-          type: "error",
-          description: error.message || "Verification failed!",
-        })
-        return
+        return toast.error(error.message || "Verification failed!")
       }
-      toast.add({
-        type: "success",
-        description: "Created account successfully.",
-      })
+      toast.success("Created account successfully.")
       clearEmail()
-
       navigate("/")
     } catch (error) {
       if (error instanceof AxiosError) {
-        return toast.add({
-          type: "error",
-          description:
-            error.response?.data.message ||
+        return toast.error(
+          error.response?.data.message ||
             error.message ||
-            "OTP verification failed!",
-        })
+            "OTP verification failed!"
+        )
       }
-      return toast.add({
-        type: "error",
-        description: "Something went wrong",
-      })
+      return toast.error("Something went wrong")
     }
   }
   return (
