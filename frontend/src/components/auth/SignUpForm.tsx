@@ -26,7 +26,7 @@ import { toast } from "../ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { Icons } from "../icons/icon"
 import { AxiosError } from "axios"
-
+import googleLogo from "@/assets/images/google-logo.webp"
 import { useAuthStore } from "@/store/authStore"
 
 const signUpSchema = z.object({
@@ -100,6 +100,15 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
       })
     }
   }
+
+  // Continue with google
+  const google = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: `${window.location.origin}/`,
+      errorCallbackURL: `${window.location.origin}/signin`,
+    })
+  }
   return (
     <div className="w-full md:w-1/2">
       <Card {...props} className="">
@@ -172,11 +181,21 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                         <span>Requesting...</span>
                       </>
                     ) : (
-                      "Request OTP"
+                      "Create account"
                     )}
                   </Button>
-                  <Button variant="outline" type="button">
-                    Sign up with Google
+                  <Button
+                    variant="outline"
+                    type="button"
+                    onClick={google}
+                    className="text-[17px]"
+                  >
+                    Continue with Google
+                    <img
+                      src={googleLogo}
+                      alt="Google logo"
+                      className="flex size-5 items-center gap-1"
+                    />
                   </Button>
                   <FieldDescription className="px-6 text-center">
                     Already have an account? <Link to="/signin">Sign in</Link>
