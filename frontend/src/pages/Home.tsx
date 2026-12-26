@@ -1,13 +1,10 @@
-import { api } from "@/api"
-import PasswordInput from "@/components/auth/PasswordInput"
 import { redirect } from "react-router"
 
+// Local imports
+import { api } from "@/api"
+
 const Home = () => {
-  return (
-    <div>
-      <PasswordInput />
-    </div>
-  )
+  return <div></div>
 }
 
 export const homeLoader = async () => {

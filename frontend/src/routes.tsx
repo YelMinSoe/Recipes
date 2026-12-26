@@ -9,8 +9,10 @@ import SignUpBg from "./components/layouts/SignUpBg"
 import forgetPassword, {
   forgetPasswordOtpLoader,
 } from "./pages/auth/forgetPassword"
-import OtpforgetPassword from "./pages/auth/OtpForgetPassword"
+
 import ResetPassword, { resetPasswordLoader } from "./pages/auth/ResetPassword"
+import OtpforgetPassword from "@/pages/auth/OtpForgetPassword"
+import RootLayout from "./pages/RootLayout"
 
 export const router = createBrowserRouter([
   {
@@ -32,11 +34,7 @@ export const router = createBrowserRouter([
     path: "/signin",
     Component: SignIn,
   },
-  {
-    path: "/",
-    Component: Home,
-    loader: homeLoader,
-  },
+
   {
     path: "/forget-password",
     Component: SignUpBg,
@@ -53,5 +51,10 @@ export const router = createBrowserRouter([
         loader: resetPasswordLoader,
       },
     ],
+  },
+  {
+    path: "/",
+    Component: RootLayout,
+    children: [{ index: true, Component: Home, loader: homeLoader }],
   },
 ])
