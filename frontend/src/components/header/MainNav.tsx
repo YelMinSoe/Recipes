@@ -1,9 +1,6 @@
 // Local imports
 import AppLogo from "@/assets/images/app-logo.png"
-import { NavLink } from "react-router"
-import { ModeToggle } from "../mode-toggle"
-import { Button } from "../ui/button"
-import { Icons } from "../icons/icon"
+import { Link, NavLink } from "react-router"
 
 // Menu link itmes
 const navItems = [
@@ -14,15 +11,15 @@ const navItems = [
 ]
 const MainNav = () => {
   return (
-    <div className="hidden w-full items-center justify-between md:flex">
+    <div className="hidden flex-1 items-center justify-between md:flex">
       {/* Logo and web app name */}
-      <div className="ml-4 flex items-center gap-1 lg:ml-16">
+      <Link to="/" className="ml-4 flex items-center gap-1 md:mr-8 lg:ml-14">
         <img src={AppLogo} alt="App logo" className="size-11" />
         <h3 className="text-[27px] font-bold text-orange-500">Recipes</h3>
-      </div>
+      </Link>
       {/* Menu links */}
-      <div className="">
-        <ul className="flex items-center gap-8">
+      <div className="container place-items-center md:ml-8">
+        <ul className="flex items-center gap-8 md:mr-16">
           {navItems.map((item) => (
             <li key={item.path}>
               <NavLink
@@ -43,31 +40,6 @@ const MainNav = () => {
         </ul>
       </div>
       {/* User controls */}
-      <div className="mr-4 flex items-center gap-4 lg:mr-16">
-        <ModeToggle />
-        {/* Noti */}
-        <div className="">
-          <Button
-            variant="outline"
-            size="icon-lg"
-            aria-label="Notifications"
-            className="cursor-pointer transition-all duration-200 hover:border-orange-500 hover:bg-orange-50 hover:text-orange-500 hover:shadow-sm"
-          >
-            <Icons.noti className="size-5.5" />
-          </Button>
-        </div>
-        {/* Profile */}
-        <div className="">
-          <Button
-            variant="outline"
-            size="icon-lg"
-            aria-label="Profile"
-            className="cursor-pointer transition-all duration-200 hover:border-orange-500 hover:bg-orange-50 hover:text-orange-500 hover:shadow-sm"
-          >
-            <Icons.profile className="size-5.5" />
-          </Button>
-        </div>
-      </div>
     </div>
   )
 }
