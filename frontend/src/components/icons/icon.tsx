@@ -1,4 +1,14 @@
-import { Bell, Eye, EyeOff, Loader, MailCheck, Menu, User } from "lucide-react"
+import {
+  Bell,
+  Eye,
+  EyeOff,
+  Loader,
+  LogOutIcon,
+  MailCheck,
+  Menu,
+  User,
+  UserIcon,
+} from "lucide-react"
 
 export const Icons = {
   eye: Eye,
@@ -8,4 +18,6 @@ export const Icons = {
   noti: Bell,
   profile: User,
   menu: Menu,
+  user: UserIcon,
+  logout: LogOutIcon,
 }
