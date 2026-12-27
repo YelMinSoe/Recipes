@@ -2,7 +2,6 @@ import { Link } from "react-router"
 
 // Local imports
 import AppLogo from "@/assets/images/app-logo.png"
-import { Icons } from "./icons/icon"
 import { Separator } from "./ui/separator"
 
 const Footer = () => {
@@ -16,6 +15,12 @@ const Footer = () => {
             <Link
               to="/"
               className="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white"
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }}
             >
               <span className="flex size-10 items-center justify-center rounded-xl text-white">
                 <img src={AppLogo} alt="App logo" className="size-11" />

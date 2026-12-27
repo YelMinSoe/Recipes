@@ -5,9 +5,11 @@ import Navbar from "@/components/header/Navbar"
 import Footer from "@/components/Footer"
 const RootLayout = () => {
   return (
-    <div>
+    <div className="">
       <Navbar />
-      <Outlet />
+      <div className="pt-12">
+        <Outlet />
+      </div>
       <Footer />
     </div>
   )

@@ -31,7 +31,7 @@ const Navbar = () => {
     }
   }
   return (
-    <header className="flex h-15 w-full items-center justify-between border-b p-4 shadow-md">
+    <header className="fixed z-50 flex h-15 w-full items-center justify-between rounded-br-xl rounded-bl-xl border-b bg-background p-4 shadow-md md:rounded-br-none md:rounded-bl-none">
       <MainNav />
       <MobileNav onSignOut={signOut} />
       <UserControl onSignOut={signOut} />
