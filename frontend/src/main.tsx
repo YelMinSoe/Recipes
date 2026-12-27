@@ -12,7 +12,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
       <RouterProvider router={router} />
-      <Toaster position="top-center" richColors />
+      <Toaster position="top-center" richColors duration={1500} />
     </ThemeProvider>
   </StrictMode>
 )

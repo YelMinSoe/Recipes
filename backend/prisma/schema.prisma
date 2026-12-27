@@ -110,11 +110,21 @@ model Post {
   status      PostStatus   @default(PENDING)
   authorId    String
   author      User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  categoryId  String
+  category    Category     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   image       Image?
   savedBy     PostOnSave[]
   likedBy     PostOnLike[]
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  posts     Post[]
 }
 
 model PostOnSave {
