@@ -221,3 +221,49 @@ export const modifyStatus = [
     .isIn(["BANNED", "PUBLISH"])
     .withMessage("It can accept only BANNED or PUBLISH."),
 ];
+
+export const CategoryRules = {
+  build: [
+    body("name", "Invalid name.")
+      .isString()
+      .withMessage("Name must be characters.")
+      .trim()
+      .notEmpty()
+      .withMessage("Name is required!")
+      .isLength({ min: 3, max: 20 })
+      .withMessage("Name is too long."),
+  ],
+  edit: [
+    body("categoryId", "Invalid id")
+      .trim()
+      .isUUID()
+      .notEmpty()
+      .withMessage("Category ID is required!")
+      .escape(),
+  ],
+  modify: [
+    body("categoryId")
+      .trim()
+      .notEmpty()
+      .withMessage("Category ID is required!")
+      .isUUID()
+      .escape(),
+    body("name", "Invalid name.")
+      .isString()
+      .withMessage("Name must be characters.")
+      .trim()
+      .notEmpty()
+      .withMessage("Name is required!")
+      .isLength({ min: 3, max: 20 })
+      .withMessage("Name is too long."),
+  ],
+  drop: [
+    body("categoryId")
+      .trim()
+      .notEmpty()
+      .withMessage("Category ID is required!")
+      .isUUID()
+      .withMessage("Invalid id")
+      .escape(),
+  ],
+};
