@@ -22,7 +22,12 @@ const navItems = [
   { name: "About", path: "/about" },
   { name: "Ranking", path: "/ranking" },
 ]
-const MobileNav = () => {
+
+// type
+type SignOutType = {
+  onSignOut: () => void
+}
+const MobileNav = ({ onSignOut }: SignOutType) => {
   return (
     <div className="md:hidden">
       <Sheet>
@@ -91,11 +96,22 @@ const MobileNav = () => {
             </ul>
           </nav>
 
-          {/* Footer (optional) */}
-          <div className="border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <Button variant="outline" className="w-full" onClick={close}>
-              Sign out
-            </Button>
+          {/* Footer */}
+
+          <div className="w-full p-4">
+            <SheetClose
+              render={
+                <Button
+                  variant="default"
+                  className="w-full"
+                  onClick={onSignOut}
+                >
+                  Sign out
+                </Button>
+              }
+
+              className="border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            />
           </div>
         </SheetContent>
       </Sheet>

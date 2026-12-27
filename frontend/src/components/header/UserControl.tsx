@@ -9,13 +9,20 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Badge } from "../ui/badge"
 
-const UserControl = () => {
+// type
+type SignOutType = {
+  onSignOut: () => void
+}
+const UserControl = ({ onSignOut }: SignOutType) => {
+  // noti count
+  const notificationCount = 2
   return (
     <div className="flex gap-4 md:mr-8 lg:mr-14 lg:ml-4">
       <ModeToggle />
       {/* Noti */}
-      <div className="">
+      <div className="relative">
         <Button
           variant="outline"
           size="icon-lg"
@@ -24,6 +31,9 @@ const UserControl = () => {
         >
           <Icons.noti className="size-5.5" />
         </Button>
+        <Badge className="absolute -top-2 -right-2 size-6 rounded-full bg-transparent text-[14px] font-bold text-red-700 dark:text-red-500">
+          {notificationCount > 9 ? "9+" : notificationCount}
+        </Badge>
       </div>
       {/* Profile */}
       <DropdownMenu>
@@ -49,6 +59,7 @@ const UserControl = () => {
           <DropdownMenuItem
             variant="destructive"
             className="cursor-pointer hover:shadow-sm"
+            onClick={onSignOut}
           >
             <Icons.logout />
             Log out

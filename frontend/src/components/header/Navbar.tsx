@@ -1,13 +1,40 @@
+import { authClient } from "@/lib/auth-client"
 import MainNav from "./MainNav"
 import MobileNav from "./MobileNav"
 import UserControl from "./UserControl"
+import { toast } from "sonner"
+import { useNavigate } from "react-router"
+import { AxiosError } from "axios"
 
 const Navbar = () => {
+  const navigate = useNavigate()
+  const signOut = async () => {
+    try {
+      await authClient.signOut({
+        fetchOptions: {
+          onSuccess: () => {
+            toast.success("Signed out successfully")
+            navigate("/signin", { replace: true })
+          },
+          onError: (context) => {
+            toast.error(
+              context.error.message || "Unable to sign out. Please try again."
+            )
+          },
+        },
+      })
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return toast.error(error.response?.data.message || "Sign out failed!")
+      }
+      return toast.error("Something went wrong when sign out.")
+    }
+  }
   return (
     <header className="flex h-15 w-full items-center justify-between border-b p-4 shadow-md">
       <MainNav />
-      <MobileNav />
-      <UserControl />
+      <MobileNav onSignOut={signOut} />
+      <UserControl onSignOut={signOut} />
     </header>
   )
 }
