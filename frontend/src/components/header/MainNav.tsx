@@ -13,7 +13,7 @@ const MainNav = () => {
   return (
     <div className="hidden flex-1 items-center justify-between md:flex">
       {/* Logo and web app name */}
-      <Link to="/" className="ml-4 flex items-center gap-1 md:mr-8 lg:ml-14">
+      <Link to="/" className="ml-4 flex items-center gap-1 md:mr-8 lg:ml-24">
         <img src={AppLogo} alt="App logo" className="size-11" />
         <h3 className="text-[27px] font-bold text-orange-500">Recipes</h3>
       </Link>

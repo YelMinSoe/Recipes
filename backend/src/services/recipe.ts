@@ -28,7 +28,8 @@ export const RecipeServices = {
     if (hasNextPage) {
       recipes.pop();
     }
-    const newCursor = recipes[recipes.length - 1].id;
+    const newCursor =
+      recipes.length > 0 ? recipes[recipes.length - 1].id : null;
     return { recipes, hasNextPage, newCursor };
   },
   updateRecipe: async (

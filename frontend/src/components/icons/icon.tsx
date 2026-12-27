@@ -1,11 +1,14 @@
 import {
+  ArrowRight,
   Bell,
+  ChefHat,
   Eye,
   EyeOff,
   Loader,
   LogOutIcon,
   MailCheck,
   Menu,
+  Sparkles,
   User,
   UserIcon,
 } from "lucide-react"
@@ -20,4 +23,7 @@ export const Icons = {
   menu: Menu,
   user: UserIcon,
   logout: LogOutIcon,
+  sparkle: Sparkles,
+  arrowRight: ArrowRight,
+  chefHat: ChefHat,
 }
