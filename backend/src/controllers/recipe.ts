@@ -18,7 +18,7 @@ export const RecipeControllers = {
     createRecipe,
     validate(),
     async (req: CustomRequest, res: Response, next: NextFunction) => {
-      const { title, content, ingredients } = req.body;
+      const { title, content, ingredients, categoryId } = req.body;
       const authorId = String(req.userId);
       const imagePath = req.file?.path;
       const status = req.body.status || "PENDING";
@@ -29,6 +29,7 @@ export const RecipeControllers = {
         authorId,
         imagePath,
         status,
+        categoryId,
       });
       res.status(201).json({
         message:

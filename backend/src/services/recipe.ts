@@ -6,6 +6,7 @@ import { errorResponse } from "../utils/errorResponse";
 import path from "node:path";
 import { join } from "../../generated/prisma/internal/prismaNamespace";
 import moment from "moment";
+import { CategoryRepos } from "../repos/admin/category";
 
 export const RecipeServices = {
   createRecipe: async (recipeData: RecipeTypes) => {
@@ -14,6 +15,8 @@ export const RecipeServices = {
     if (!recipeData.imagePath) {
       throw errorResponse(400, "Image is required");
     }
+    const category = CategoryRepos.findById(recipeData.categoryId);
+    if (!category) throw errorResponse(404, "Category nof found!");
 
     return await RecipeRepos.buildRecipe(recipeData);
   },

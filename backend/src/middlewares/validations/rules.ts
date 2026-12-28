@@ -38,6 +38,12 @@ export const createRecipe = [
     .isIn(["PENDING", "PUBLISH", "DRAFT"])
     .withMessage("It can accept only PENDING or PUBLISH or DRAFT. ")
     .optional(),
+  body("categoryId")
+    .trim()
+    .notEmpty()
+    .withMessage("Category ID is required!")
+    .isUUID()
+    .escape(),
 ];
 export const updateRecipe = [
   body("postId")
