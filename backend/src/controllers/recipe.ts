@@ -86,9 +86,18 @@ export const RecipeControllers = {
           +limit,
           lastCursor ? String(lastCursor) : undefined,
         );
-      res
-        .status(200)
-        .json({ message: "Success", recipes, hasNextPage, newCursor });
+      res.status(200).json({
+        message: "Success",
+        recipes: recipes.map((recipe) => ({
+          ...recipe,
+          image: {
+            ...recipe.image,
+            path: recipe.image?.path.split("/").pop(),
+          },
+        })),
+        hasNextPage,
+        newCursor,
+      });
     },
   ],
   updatePost: [

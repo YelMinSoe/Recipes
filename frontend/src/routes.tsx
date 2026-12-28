@@ -57,7 +57,12 @@ export const router = createBrowserRouter([
     path: "/",
     Component: RootLayout,
     children: [
-      { index: true, Component: Home, loader: homeLoader },
+      {
+        index: true,
+        Component: Home,
+
+        loader: homeLoader,
+      },
       { path: "recipes", Component: Recipes },
     ],
   },

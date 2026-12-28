@@ -13,7 +13,13 @@ export const app = express();
 
 app // before read data request
   .use(cors({ origin: process.env.CLIENT_URL, credentials: true }))
-  .use(helmet())
+  .use(
+    helmet({
+      crossOriginResourcePolicy: {
+        policy: "cross-origin",
+      },
+    }),
+  )
   .use(morgan("dev"));
 
 // Better-Auth
@@ -21,13 +27,17 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 
 // Middlewares
 app.use(express.json()).use(express.urlencoded({ extended: true }));
+// app.use((req, res, next) => {
+//   res.setHeader("Cross-Origin-Resource-Policy", "same-site");
+//   next();
+// }); // to show image , in production should use cross-origin
 
 //Using Ejs
 app.set("views", "./src/views");
 app.set("view engine", "ejs");
 
 // Statics
-app.use(express.static("upload"));
+app.use("/upload/images", express.static("upload/images"));
 
 // Routes
 app.use(routes);

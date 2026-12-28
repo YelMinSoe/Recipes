@@ -1,11 +1,35 @@
-import { Link, redirect } from "react-router"
+import { Link } from "react-router"
+import { queryClient, recipeQuery } from "@/api/query"
+import { useSuspenseQuery } from "@tanstack/react-query"
+import AutoPlay from "embla-carousel-autoplay"
 
 // Local imports
-import { api } from "@/api"
-import { Icons } from "@/components/icons/icon"
-import HomeLanding from "@/assets/images/homepage-landing.jpeg"
 
+import { Icons } from "@/components/icons/icon"
+import { Card, CardContent } from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
+import type { RecipeProps } from "@/types"
+import { HomeSkeleton } from "@/components/skeleton/HomeSkeleton"
+
+const imgUrl = import.meta.env.VITE_IMAGE_URL
 const Home = () => {
+  const { data, isPending, isLoading } = useSuspenseQuery(
+    recipeQuery("limit=10")
+  )
+
+  // image path
+  const path = data.recipes.map((recipe: RecipeProps) => recipe.image.path)
+
+  console.log(isPending)
+  if (isLoading) {
+    return <HomeSkeleton />
+  }
+  console.log(isPending)
+
   return (
     <main className="flex min-h-[calc(100vh-60px)] items-center overflow-hidden bg-[#fffaf5] transition-colors duration-300 dark:bg-gray-950">
       <section className="max-w-8xl mx-auto grid w-full items-center gap-12 px-6 py-16 md:ml-19 lg:grid-cols-2 lg:px-10">
@@ -89,30 +113,34 @@ const Home = () => {
 
           {/* Main Image */}
           <div className="group relative rotate-2 overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl shadow-orange-200/60 transition-all duration-500 hover:rotate-0 hover:shadow-orange-300/60 dark:border-gray-800 dark:shadow-black/40 dark:hover:shadow-orange-950/30">
-            <img
-              src={HomeLanding}
-              alt="Delicious Japanese ramen"
-              className="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
+            <Carousel
+              className=""
+              plugins={[
+                AutoPlay({
+                  delay: 2000,
+                }),
+              ]}
+            >
+              <CarouselContent>
+                {path &&
+                  path.map((p: string, index: number) => (
+                    <CarouselItem key={index}>
+                      <Card className="overflow-hidden border-0 shadow-none">
+                        <CardContent className="p-0">
+                          <img
+                            src={imgUrl + p}
+                            alt="Recipe image"
+                            className="aspect-4/5 w-full object-cover"
+                          />
+                        </CardContent>
+                      </Card>
+                    </CarouselItem>
+                  ))}
+              </CarouselContent>
+            </Carousel>
 
             {/* Image Overlay */}
             <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-20" />
-          </div>
-
-          {/* Floating Card */}
-          <div className="animate-food-float absolute -bottom-5 -left-5 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl dark:bg-gray-800 dark:shadow-black/40">
-            <div className="flex size-12 items-center justify-center rounded-xl bg-orange-100 text-2xl dark:bg-orange-950">
-              🍜
-            </div>
-
-            <div>
-              <p className="font-bold text-gray-900 dark:text-gray-100">
-                Made with love
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Every recipe matters
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -121,10 +149,11 @@ const Home = () => {
 }
 
 export const homeLoader = async () => {
-  const response = await api.get("/api/users/recipes")
-  if (response.status === 401) {
-    return redirect("/signin")
-  }
+  // const response = await api.get("/api/users/recipes")
+  // if (response.status === 401) {
+  //   return redirect("/signin")
+  // }
+  await queryClient.query(recipeQuery("limit=10"))
 }
 
 export default Home
