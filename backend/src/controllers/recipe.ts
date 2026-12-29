@@ -39,31 +39,6 @@ export const RecipeControllers = {
               ? "Saved to draft successfully."
               : "Published successfully.",
       });
-      // const publish = await RecipeServices.createRecipe({
-      //   title,
-      //   content,
-      //   ingredients,
-      //   authorId,
-      //   imagePath,
-      //   status
-      // });
-      // const draft = await RecipeServices.createRecipe({
-      //   title,
-      //   content,
-      //   ingredients,
-      //   authorId,
-      //   imagePath,
-      //   status
-      // });
-      // if (pending) {
-      //   return res.status(201).json({ message: "Success." });
-      // }
-      // if (publish) {
-      //   return res.status(201).json({ message: "Success." });
-      // }
-      // if (draft) {
-      //   return res.status(201).json({ message: "Success." });
-      // }
     },
   ],
   getPost: [
@@ -81,9 +56,11 @@ export const RecipeControllers = {
     async (req: Request, res: Response, next: NextFunction) => {
       const limit = req.query.limit || 5;
       const lastCursor = req.query.cursor;
+      const searchQuery = req.query.searchQuery;
       const { recipes, hasNextPage, newCursor } =
         await RecipeServices.getPostList(
           +limit,
+          searchQuery ? String(searchQuery) : "",
           lastCursor ? String(lastCursor) : undefined,
         );
       res.status(200).json({

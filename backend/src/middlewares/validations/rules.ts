@@ -106,6 +106,7 @@ export const recipeListValidator = [
     .optional()
     .isInt({ min: 5, max: 20 })
     .withMessage("Invalid limit"),
+  query("searchQuery", "Invalid search query").optional().trim().escape(),
 ];
 
 // Post on save

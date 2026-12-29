@@ -1,5 +1,6 @@
 // Local imports
 
+import { equal } from "node:assert";
 import { prisma, prismaExt } from "../lib/prisma";
 import { RecipeTypes, UpdateRecipeTypes } from "../types";
 import { errorResponse } from "../utils/errorResponse";
@@ -18,12 +19,21 @@ export const RecipeRepos = {
       },
     });
   },
-  getPostList: async (limit: number, lastCursor?: string) => {
+  getPostList: async (
+    limit: number,
+    searchQuery: string,
+    lastCursor?: string,
+  ) => {
     return await prismaExt.post.findMany({
       take: limit + 1,
       skip: lastCursor ? 1 : 0,
       cursor: lastCursor ? { id: lastCursor } : undefined,
-      where: { status: "PUBLISH" },
+      where: searchQuery
+        ? {
+            title: { contains: searchQuery, mode: "insensitive" },
+            status: "PUBLISH",
+          }
+        : { status: "PUBLISH" },
       select: {
         id: true,
         title: true,
