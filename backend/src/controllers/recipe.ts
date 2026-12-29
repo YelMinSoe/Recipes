@@ -57,7 +57,7 @@ export const RecipeControllers = {
       const limit = req.query.limit || 5;
       const lastCursor = req.query.cursor;
       const searchQuery = req.query.searchQuery;
-      const { recipes, hasNextPage, newCursor } =
+      const { formattedRecipes, hasNextPage, newCursor } =
         await RecipeServices.getPostList(
           +limit,
           searchQuery ? String(searchQuery) : "",
@@ -65,7 +65,7 @@ export const RecipeControllers = {
         );
       res.status(200).json({
         message: "Success",
-        recipes: recipes.map((recipe) => ({
+        recipes: formattedRecipes.map((recipe) => ({
           ...recipe,
           image: {
             ...recipe.image,

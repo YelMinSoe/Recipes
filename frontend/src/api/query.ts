@@ -1,7 +1,7 @@
 import {
+  infiniteQueryOptions,
   QueryCache,
   QueryClient,
-  type QueryFunctionContext,
 } from "@tanstack/react-query"
 
 // Local imports
@@ -27,12 +27,28 @@ export const queryClient = new QueryClient({
 // recipe query
 export const recipeQuery = (query?: string) => {
   return {
-    queryKey: ["recipes"],
-    queryFn: async ({ signal }: QueryFunctionContext) => {
-      const response = await api.get(`/api/users/recipes?${query}`, {
-        signal,
-      })
+    queryKey: ["recipes", query],
+    queryFn: async () => {
+      const response = await api.get(`/api/users/recipes${query}`)
       return response.data
     },
   }
+}
+
+// recipe list query
+export const recipeInfiniteQuery = (params: {
+  limit?: number
+  searchQuery?: string
+}) => {
+  return infiniteQueryOptions({
+    queryKey: ["recipes", "infinite", params],
+    queryFn: async ({ pageParam }) => {
+      const response = await api.get("/api/users/recipes", {
+        params: { ...params, cursor: pageParam },
+      })
+      return response.data
+    },
+    initialPageParam: null,
+    getNextPageParam: (lastPage) => lastPage.newCursor ?? undefined,
+  })
 }

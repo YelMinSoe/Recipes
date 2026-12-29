@@ -41,7 +41,11 @@ export const RecipeServices = {
     }
     const newCursor =
       recipes.length > 0 ? recipes[recipes.length - 1].id : null;
-    return { recipes, hasNextPage, newCursor };
+
+    const formattedRecipes = recipes.map(({ updatedAt, ...recipes }) => {
+      return { ...recipes, formattedUpdatedAt: moment(updatedAt).fromNow() };
+    });
+    return { formattedRecipes, hasNextPage, newCursor };
   },
   updateRecipe: async (
     id: string,

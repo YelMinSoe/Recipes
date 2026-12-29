@@ -1,9 +1,12 @@
 import {
+  AlertCircle,
   ArrowRight,
   Bell,
+  Bookmark,
   ChefHat,
   Eye,
   EyeOff,
+  Heart,
   Loader,
   LogOutIcon,
   MailCheck,
@@ -26,4 +29,7 @@ export const Icons = {
   sparkle: Sparkles,
   arrowRight: ArrowRight,
   chefHat: ChefHat,
+  heart: Heart,
+  bookmark: Bookmark,
+  alert: AlertCircle,
 }

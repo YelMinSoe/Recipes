@@ -13,23 +13,13 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import type { RecipeProps } from "@/types"
-import { HomeSkeleton } from "@/components/skeleton/HomeSkeleton"
 
 const imgUrl = import.meta.env.VITE_IMAGE_URL
 const Home = () => {
-  const { data, isPending, isLoading } = useSuspenseQuery(
-    recipeQuery("limit=10")
-  )
+  const { data } = useSuspenseQuery(recipeQuery("?limit=10"))
 
   // image path
   const path = data.recipes.map((recipe: RecipeProps) => recipe.image.path)
-
-  console.log(isPending)
-  if (isLoading) {
-    return <HomeSkeleton />
-  }
-  console.log(isPending)
-
   return (
     <main className="flex min-h-[calc(100vh-60px)] items-center overflow-hidden bg-[#fffaf5] transition-colors duration-300 dark:bg-gray-950">
       <section className="max-w-8xl mx-auto grid w-full items-center gap-12 px-6 py-16 md:ml-19 lg:grid-cols-2 lg:px-10">
@@ -153,7 +143,8 @@ export const homeLoader = async () => {
   // if (response.status === 401) {
   //   return redirect("/signin")
   // }
-  await queryClient.query(recipeQuery("limit=10"))
+  await queryClient.query(recipeQuery("?limit=10"))
+  return null
 }
 
 export default Home

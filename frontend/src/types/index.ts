@@ -6,5 +6,5 @@ export type RecipeProps = {
   image: {
     path: string
   }
-  updatedAt: string
+  formattedUpdatedAt: string
 }

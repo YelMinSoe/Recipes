@@ -45,6 +45,12 @@ const Footer = () => {
                 <Link
                   to="/"
                   className="text-sm text-gray-500 transition-colors hover:text-orange-500 dark:text-gray-400 dark:hover:text-orange-400"
+                  onClick={() => {
+                    window.scrollTo({
+                      top: 0,
+                      behavior: "smooth",
+                    })
+                  }}
                 >
                   Home
                 </Link>

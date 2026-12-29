@@ -5,6 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vite-app</title>
+    <script>
+      // runs before React loads
+      const theme = localStorage.getItem("theme") // use your own storage key
+      const isDark =
+        theme === "dark" ||
+        ((!theme || theme === "system") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+
+      document.documentElement.classList.toggle("dark", isDark)
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light"
+    </script>
+    <style>
+      html.dark {
+        background-color: oklch(0.145 0 0);
+      } /* match your dark background */
+    </style>
   </head>
   <body>
     <div id="root"></div>
