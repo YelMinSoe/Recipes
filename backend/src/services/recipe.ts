@@ -23,7 +23,12 @@ export const RecipeServices = {
   getPost: async (id: string) => {
     const recipe = await RecipeRepos.findRecipeById(id);
     if (!recipe) errorResponse(404, "Post not found");
-    return await RecipeRepos.getPost(id);
+    const post = await RecipeRepos.getPost(String(recipe?.id));
+    const formattedRecipe = {
+      ...post,
+      updatedAt: moment(post?.updatedAt).fromNow(),
+    };
+    return { formattedRecipe };
   },
   getPostList: async (
     limit: number,

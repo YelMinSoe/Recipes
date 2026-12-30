@@ -1,14 +1,15 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
-
+import { useInView } from "react-intersection-observer"
 // Local imports
 import { recipeInfiniteQuery } from "@/api/query"
 import PostCard from "@/components/recipes/postCard"
 import PostCardSkeletonList from "@/components/skeleton/PostCardSkeleton"
 import { FetchError } from "@/components/FetchError"
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import { Icons } from "@/components/icons/icon"
 
 const Recipes = () => {
+  const { ref, inView } = useInView({ rootMargin: "300px" })
   const {
     data,
     status,
@@ -21,27 +22,11 @@ const Recipes = () => {
     refetch,
   } = useInfiniteQuery(recipeInfiniteQuery({ limit: 6 }))
 
-  const observerTarget = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const target = observerTarget.current
-
-    if (!target || !hasNextPage || isFetchingNextPage) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          fetchNextPage()
-        }
-      },
-      {
-        rootMargin: "300px",
-      }
-    )
-
-    observer.observe(target)
-
-    return () => observer.disconnect()
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage()
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
   console.log(data)
   console.log(hasNextPage)
@@ -60,7 +45,7 @@ const Recipes = () => {
         ))}
       </div>
       {/* Intersection Observer target */}
-      <div ref={observerTarget} className="h-10" />
+      <div ref={ref} className="h-10" />
 
       {isFetchingNextPage && (
         <div className="flex items-center justify-center gap-2">

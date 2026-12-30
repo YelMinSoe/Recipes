@@ -46,8 +46,14 @@ export const RecipeControllers = {
     validate(),
     async (req: Request, res: Response, next: NextFunction) => {
       const { id } = req.params;
-      const recipe = await RecipeServices.getPost(String(id));
-      res.status(200).json({ message: "Got one recipe by id", recipe });
+      const { formattedRecipe } = await RecipeServices.getPost(String(id));
+      res.status(200).json({
+        message: "Got one recipe by id",
+        recipe: {
+          ...formattedRecipe,
+          image: { path: formattedRecipe.image?.path.split("/").pop() },
+        },
+      });
     },
   ],
   getPostList: [

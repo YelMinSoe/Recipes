@@ -13,8 +13,10 @@ import forgetPassword, {
 import ResetPassword, { resetPasswordLoader } from "./pages/auth/ResetPassword"
 import OtpforgetPassword from "@/pages/auth/OtpForgetPassword"
 import RootLayout from "./pages/RootLayout"
-import Recipes from "./pages/Recipes"
+import Recipes from "./pages/posts/Recipes"
 import { recipeLoader } from "./components/recipes/postCard"
+import PostRootLayout from "./pages/posts/PostRootLayout"
+import RecipeDetails, { recipeDetailLoader } from "./pages/posts/recipeDetails"
 
 export const router = createBrowserRouter([
   {
@@ -64,7 +66,18 @@ export const router = createBrowserRouter([
 
         loader: homeLoader,
       },
-      { path: "recipes", Component: Recipes, loader: recipeLoader },
+      {
+        path: "recipes",
+        Component: PostRootLayout,
+        children: [
+          { index: true, Component: Recipes, loader: recipeLoader },
+          {
+            path: ":postId",
+            Component: RecipeDetails,
+            loader: recipeDetailLoader,
+          },
+        ],
+      },
     ],
   },
 ])

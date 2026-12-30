@@ -52,3 +52,20 @@ export const recipeInfiniteQuery = (params: {
     getNextPageParam: (lastPage) => lastPage.newCursor ?? undefined,
   })
 }
+
+// Fetch one recipe
+export const oneRecipeQuery = (postId: string) => {
+  return {
+    queryKey: ["postDetail", postId],
+    queryFn: async () => {
+      const post = await api.get(`/api/users/recipes/${postId}`)
+      if (!post) {
+        throw new Response("", {
+          status: 404,
+          statusText: "Post not Found!",
+        })
+      }
+      return post.data
+    },
+  }
+}

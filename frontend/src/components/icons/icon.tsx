@@ -1,9 +1,13 @@
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   Bell,
   Bookmark,
+  Check,
   ChefHat,
+  Clock3,
+  CookingPot,
   Eye,
   EyeOff,
   Heart,
@@ -14,6 +18,7 @@ import {
   Sparkles,
   User,
   UserIcon,
+  Users,
 } from "lucide-react"
 
 export const Icons = {
@@ -32,4 +37,9 @@ export const Icons = {
   heart: Heart,
   bookmark: Bookmark,
   alert: AlertCircle,
+  clock: Clock3,
+  users: Users,
+  arrowLeft: ArrowLeft,
+  cookingPot: CookingPot,
+  check: Check,
 }

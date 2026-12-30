@@ -44,7 +44,7 @@ export const RecipeRepos = {
         },
         updatedAt: true,
       },
-      orderBy: { id: "asc" },
+      orderBy: { createdAt: "desc" },
     });
   },
   getPost: async (id: string) => {

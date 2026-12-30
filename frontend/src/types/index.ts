@@ -1,4 +1,4 @@
-export type RecipeProps = {
+export interface RecipeProps {
   id: string
   title: string
   content: string
@@ -7,4 +7,10 @@ export type RecipeProps = {
     path: string
   }
   formattedUpdatedAt: string
+}
+export interface RecipeDetailProps extends RecipeProps {
+  author: {
+    name: string
+  }
+  updatedAt: string
 }

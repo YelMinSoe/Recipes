@@ -21,10 +21,17 @@ const MainNav = () => {
       <div className="container place-items-center md:ml-8">
         <ul className="flex items-center gap-8 md:mr-16">
           {navItems.map((item) => (
-            <li key={item.path}>
+            <li
+              key={item.path}
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }}
+            >
               <NavLink
                 to={item.path}
-                end={item.path === "/"} // why end? eg. if "/recipes" , link is active . if "/recipes/uuid", link is inactive
                 className={({ isActive }) =>
                   `text-md relative py-2 font-semibold transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-orange-500 after:transition-all after:duration-300 hover:text-orange-500 ${
                     isActive
