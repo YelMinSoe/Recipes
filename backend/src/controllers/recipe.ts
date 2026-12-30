@@ -44,9 +44,13 @@ export const RecipeControllers = {
   getPost: [
     idValidator,
     validate(),
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: CustomRequest, res: Response, next: NextFunction) => {
       const { id } = req.params;
-      const { formattedRecipe } = await RecipeServices.getPost(String(id));
+      const userId = String(req.userId);
+      const { formattedRecipe } = await RecipeServices.getPost(
+        String(id),
+        userId,
+      );
       res.status(200).json({
         message: "Got one recipe by id",
         recipe: {
@@ -59,12 +63,14 @@ export const RecipeControllers = {
   getPostList: [
     recipeListValidator,
     validate(),
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: CustomRequest, res: Response, next: NextFunction) => {
       const limit = req.query.limit || 5;
       const lastCursor = req.query.cursor;
       const searchQuery = req.query.searchQuery;
+      const userId = String(req.userId);
       const { formattedRecipes, hasNextPage, newCursor } =
         await RecipeServices.getPostList(
+          userId,
           +limit,
           searchQuery ? String(searchQuery) : "",
           lastCursor ? String(lastCursor) : undefined,

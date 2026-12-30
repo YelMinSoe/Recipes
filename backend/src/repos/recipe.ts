@@ -20,6 +20,7 @@ export const RecipeRepos = {
     });
   },
   getPostList: async (
+    userId: string,
     limit: number,
     searchQuery: string,
     lastCursor?: string,
@@ -42,12 +43,16 @@ export const RecipeRepos = {
         image: {
           select: { path: true },
         },
+        savedBy: {
+          where: { userId },
+          select: { userId: true },
+        },
         updatedAt: true,
       },
       orderBy: { createdAt: "desc" },
     });
   },
-  getPost: async (id: string) => {
+  getPost: async (id: string, userId: string) => {
     return await prismaExt.post.findUnique({
       where: { id },
       select: {
@@ -57,6 +62,7 @@ export const RecipeRepos = {
         ingredients: true,
         author: {
           select: {
+            id: true,
             name: true,
           },
         },
@@ -64,6 +70,12 @@ export const RecipeRepos = {
         image: {
           select: {
             path: true,
+          },
+        },
+        savedBy: {
+          where: { userId },
+          select: {
+            userId: true,
           },
         },
       },

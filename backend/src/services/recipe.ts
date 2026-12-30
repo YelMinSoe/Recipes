@@ -11,7 +11,7 @@ import { CategoryRepos } from "../repos/admin/category";
 export const RecipeServices = {
   createRecipe: async (recipeData: RecipeTypes) => {
     const user = await UserRepo.findUserById(recipeData.authorId);
-    if (!user) errorResponse(404, "Author not found");
+    if (!user) throw errorResponse(404, "Author not found");
     if (!recipeData.imagePath) {
       throw errorResponse(400, "Image is required");
     }
@@ -20,10 +20,12 @@ export const RecipeServices = {
 
     return await RecipeRepos.buildRecipe(recipeData);
   },
-  getPost: async (id: string) => {
+  getPost: async (id: string, userId: string) => {
     const recipe = await RecipeRepos.findRecipeById(id);
+    const user = await UserRepo.findUserById(userId);
+    if (!user) throw errorResponse(404, "Author not found");
     if (!recipe) errorResponse(404, "Post not found");
-    const post = await RecipeRepos.getPost(String(recipe?.id));
+    const post = await RecipeRepos.getPost(String(recipe?.id), user.id);
     const formattedRecipe = {
       ...post,
       updatedAt: moment(post?.updatedAt).fromNow(),
@@ -31,11 +33,16 @@ export const RecipeServices = {
     return { formattedRecipe };
   },
   getPostList: async (
+    userId: string,
     limit: number,
     searchQuery: string,
     lastCursor?: string,
   ) => {
+    const user = await UserRepo.findUserById(userId);
+    if (!user) throw errorResponse(404, "Author not found");
+
     const recipes = await RecipeRepos.getPostList(
+      user.id,
       limit,
       searchQuery,
       lastCursor,

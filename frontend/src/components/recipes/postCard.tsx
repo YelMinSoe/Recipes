@@ -54,17 +54,19 @@ const PostCard = ({ recipe }: PostCardProps) => {
             <button
               type="button"
               aria-label="Like recipe"
-              className="rounded-full bg-orange-50 p-2 text-orange-500 transition hover:bg-orange-100 dark:bg-gray-800 dark:hover:bg-gray-700"
+              className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
             >
-              <Icons.heart className="size-4" />
+              <Icons.heart className="size-4 transition-transform hover:scale-110" />
+              <span>128</span>
             </button>
 
             <button
               type="button"
               aria-label="Save recipe"
-              className="rounded-full bg-orange-50 p-2 text-orange-500 transition hover:bg-orange-100 dark:bg-gray-800 dark:hover:bg-gray-700"
+              className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
             >
               <Icons.bookmark className="size-4" />
+              <span>Save</span>
             </button>
           </div>
         </div>

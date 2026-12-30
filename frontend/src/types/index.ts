@@ -10,6 +10,7 @@ export interface RecipeProps {
 }
 export interface RecipeDetailProps extends RecipeProps {
   author: {
+    id: string
     name: string
   }
   updatedAt: string
