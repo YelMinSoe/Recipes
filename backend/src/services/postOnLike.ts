@@ -49,8 +49,16 @@ export const PostOnLikeServices = {
     }
     return await PostOnLikeRepos.unlike(likedPost?.id);
   },
-  totalLike: async () => {
-    return await PostOnLikeRepos.totalLike();
+  totalLikeInOnePost: async (postId: string, userId: string) => {
+    const user = await UserRepo.findUserById(userId);
+    const post = await RecipeRepos.findRecipeById(postId);
+    if (!user) {
+      throw errorResponse(404, "User not found!");
+    }
+    if (!post) {
+      throw errorResponse(404, "Post not found!");
+    }
+    return await PostOnLikeRepos.totalLikeInOnePost(post.id);
   },
   getLikedPost: async (userId: string) => {
     const user = await UserRepo.findUserById(userId);

@@ -16,7 +16,7 @@ const AddToSave = ({
   isSaved: boolean
   postId: string
 }) => {
-  const fetcher = useFetcher({ key: `post:${postId}` })
+  const fetcher = useFetcher({ key: `save:${postId}` })
 
   let save = isSaved
   if (fetcher.formData) {

@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { useNavigate } from "react-router"
 import { AxiosError } from "axios"
 import ProgressBar from "../ProgressBar"
+import { queryClient } from "@/api/query"
 
 const Navbar = () => {
   const navigate = useNavigate()
@@ -15,6 +16,7 @@ const Navbar = () => {
         fetchOptions: {
           onSuccess: () => {
             toast.success("Signed out successfully")
+            queryClient.clear()
             navigate("/signin", { replace: true })
           },
           onError: (context) => {

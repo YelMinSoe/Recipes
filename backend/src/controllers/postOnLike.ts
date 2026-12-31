@@ -28,9 +28,14 @@ export const PostOnLikeControllers = {
       res.status(201).json({ message: "Unliked successfully" });
     },
   ],
-  totalLike: async (_: Request, res: Response) => {
-    const totalCountLike = await PostOnLikeServices.totalLike();
-    res.status(200).json({ message: "Success", totalCountLike });
+  totalLike: async (req: CustomRequest, res: Response) => {
+    const userId = String(req.userId);
+    const { postId } = req.body;
+    const totalCountLikeInOnePost = await PostOnLikeServices.totalLikeInOnePost(
+      postId,
+      userId,
+    );
+    res.status(200).json({ message: "Success", totalCountLikeInOnePost });
   },
   getLikedPost: async (req: CustomRequest, res: Response) => {
     const userId = String(req.userId);

@@ -69,3 +69,15 @@ export const oneRecipeQuery = (postId: string) => {
     },
   }
 }
+// total likes
+export const totalLikeInOnePost = (postId: string) => {
+  return {
+    queryKey: ["recipes", "totalLike", postId],
+    queryFn: async () => {
+      const response = await api.post("/api/users/post-like/total-like", {
+        postId,
+      })
+      return response.data
+    },
+  }
+}
