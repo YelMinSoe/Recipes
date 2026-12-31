@@ -1,7 +1,8 @@
 import { queryClient, recipeInfiniteQuery } from "@/api/query"
-import { Icons } from "../icons/icon"
 import type { RecipeProps } from "@/types"
 import { NavLink } from "react-router"
+import AddToSave from "./AddToSave"
+import AddToLike from "./AddToLike"
 
 const imgUrl = import.meta.env.VITE_IMAGE_URL
 
@@ -10,7 +11,6 @@ type PostCardProps = {
   recipe: RecipeProps
 }
 const PostCard = ({ recipe }: PostCardProps) => {
-  console.log(recipe.image.path)
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-500/10 dark:border-gray-700 dark:bg-gray-900">
       {/* Image */}
@@ -51,23 +51,14 @@ const PostCard = ({ recipe }: PostCardProps) => {
           </h2>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              aria-label="Like recipe"
-              className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
-            >
-              <Icons.heart className="size-4 transition-transform hover:scale-110" />
-              <span>128</span>
-            </button>
-
-            <button
-              type="button"
-              aria-label="Save recipe"
-              className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
-            >
-              <Icons.bookmark className="size-4" />
-              <span>Save</span>
-            </button>
+            {/* Like & Unlike */}
+            <AddToLike />
+            {/* Save & Unsave */}
+            <AddToSave
+              title="Save"
+              isSaved={recipe.savedBy.length > 0}
+              postId={recipe.id}
+            />
           </div>
         </div>
 

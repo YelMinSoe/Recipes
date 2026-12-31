@@ -7,7 +7,6 @@ const RecipeDetails = () => {
   const { postId } = useLoaderData()
   const { data } = useSuspenseQuery(oneRecipeQuery(postId))
 
-  console.log(data.recipe.image.path)
   return (
     <div className="">
       <PostDetailCard recipe={data.recipe} />

@@ -5,6 +5,8 @@ import { Button } from "../ui/button"
 import { Separator } from "../ui/separator"
 import { useState } from "react"
 import { useNavigate } from "react-router"
+import AddToSave from "./AddToSave"
+import AddToLike from "./AddToLike"
 
 // type
 type RecipeDetailCardProps = {
@@ -24,6 +26,8 @@ const PostDetailCard = ({ recipe }: RecipeDetailCardProps) => {
         : [...prev, ingredient]
     )
   }
+  // const isSaved = recipe.savedBy.length > 0
+  // console.log(isSaved)
   return (
     <main className="min-h-screen bg-orange-50/40 py-8 text-gray-900 sm:py-12 dark:bg-gray-950 dark:text-gray-100">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -59,23 +63,14 @@ const PostDetailCard = ({ recipe }: RecipeDetailCardProps) => {
 
           {/* Actions */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 gap-2 rounded-full border-orange-200 bg-orange-50 px-4 text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
-            >
-              <Icons.heart className="size-4.5" />
-              <span>128</span>
-            </Button>
+            <AddToLike />
 
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 gap-2 rounded-full border-orange-200 bg-orange-50 px-4 text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-95 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
-            >
-              <Icons.bookmark className="size-4.5" />
-              <span>Save recipe</span>
-            </Button>
+            {/* Save & Unsave */}
+            <AddToSave
+              title="Save recipe"
+              isSaved={recipe.savedBy.length > 0}
+              postId={recipe.id}
+            />
           </div>
         </section>
 

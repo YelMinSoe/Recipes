@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Bell,
   Bookmark,
+  BookmarkCheck,
   Check,
   ChefHat,
   Clock3,
@@ -42,4 +43,5 @@ export const Icons = {
   arrowLeft: ArrowLeft,
   cookingPot: CookingPot,
   check: Check,
+  bookmarkCheck: BookmarkCheck,
 }

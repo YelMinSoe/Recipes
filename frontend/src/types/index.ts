@@ -6,6 +6,11 @@ export interface RecipeProps {
   image: {
     path: string
   }
+  savedBy: [
+    {
+      userId: string
+    },
+  ]
   formattedUpdatedAt: string
 }
 export interface RecipeDetailProps extends RecipeProps {
@@ -13,5 +18,6 @@ export interface RecipeDetailProps extends RecipeProps {
     id: string
     name: string
   }
+
   updatedAt: string
 }

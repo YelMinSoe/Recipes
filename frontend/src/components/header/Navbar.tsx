@@ -5,6 +5,7 @@ import UserControl from "./UserControl"
 import { toast } from "sonner"
 import { useNavigate } from "react-router"
 import { AxiosError } from "axios"
+import ProgressBar from "../ProgressBar"
 
 const Navbar = () => {
   const navigate = useNavigate()
@@ -32,6 +33,7 @@ const Navbar = () => {
   }
   return (
     <header className="fixed z-50 flex h-15 w-full items-center justify-between rounded-br-xl rounded-bl-xl border-b bg-background p-4 shadow-md md:rounded-br-none md:rounded-bl-none">
+      <ProgressBar />
       <MainNav />
       <MobileNav onSignOut={signOut} />
       <UserControl onSignOut={signOut} />
