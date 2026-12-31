@@ -1,5 +1,5 @@
 import { queryClient, recipeInfiniteQuery } from "@/api/query"
-import type { RecipeProps } from "@/types"
+import type { RecipeDetailProps } from "@/types"
 import { NavLink } from "react-router"
 import AddToSave from "./AddToSave"
 import AddToLike from "./AddToLike"
@@ -8,7 +8,7 @@ const imgUrl = import.meta.env.VITE_IMAGE_URL
 
 // type
 type PostCardProps = {
-  recipe: RecipeProps
+  recipe: RecipeDetailProps
 }
 const PostCard = ({ recipe }: PostCardProps) => {
   return (
@@ -52,11 +52,14 @@ const PostCard = ({ recipe }: PostCardProps) => {
 
           <div className="flex shrink-0 items-center gap-1.5">
             {/* Like & Unlike */}
-            <AddToLike />
+            <AddToLike
+              isLiked={recipe.likedBy.length === 1}
+              postId={recipe.id}
+            />
             {/* Save & Unsave */}
             <AddToSave
               title="Save"
-              isSaved={recipe.savedBy.length > 0}
+              isSaved={recipe.savedBy.length === 1}
               postId={recipe.id}
             />
           </div>

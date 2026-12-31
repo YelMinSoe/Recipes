@@ -47,6 +47,12 @@ export const RecipeRepos = {
           where: { userId },
           select: { userId: true },
         },
+        likedBy: {
+          where: { userId },
+          select: {
+            userId: true,
+          },
+        },
         updatedAt: true,
       },
       orderBy: { createdAt: "desc" },
@@ -73,6 +79,12 @@ export const RecipeRepos = {
           },
         },
         savedBy: {
+          where: { userId },
+          select: {
+            userId: true,
+          },
+        },
+        likedBy: {
           where: { userId },
           select: {
             userId: true,

@@ -18,6 +18,7 @@ import { recipeLoader } from "./components/recipes/postCard"
 import PostRootLayout from "./pages/posts/PostRootLayout"
 import RecipeDetails, { recipeDetailLoader } from "./pages/posts/recipeDetails"
 import { addToSaveAction } from "./components/recipes/AddToSave"
+import { addToLikeAction } from "./components/recipes/AddToLike"
 
 export const router = createBrowserRouter([
   {
@@ -80,7 +81,10 @@ export const router = createBrowserRouter([
             path: ":postId",
             Component: RecipeDetails,
             loader: recipeDetailLoader,
-            action: addToSaveAction,
+            children: [
+              { path: "save", action: addToSaveAction },
+              { path: "like", action: addToLikeAction },
+            ],
           },
         ],
       },

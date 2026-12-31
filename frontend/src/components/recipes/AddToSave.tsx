@@ -2,8 +2,8 @@ import { useFetcher, type ActionFunctionArgs } from "react-router"
 
 // Local imports
 import { Icons } from "../icons/icon"
-import { api } from "@/api"
-import { AxiosError } from "axios"
+import { api, AxiosError } from "@/api"
+
 import { toast } from "sonner"
 import { queryClient } from "@/api/query"
 
@@ -24,22 +24,22 @@ const AddToSave = ({
   }
 
   return (
-    <fetcher.Form method="post" action={`/recipes/${postId}`}>
+    <fetcher.Form method="post" action={`/recipes/${postId}/save`}>
       <button
         name="isSaved"
         value={save ? "false" : "true"}
         aria-label={save ? "Unsave recipe" : "Save recipe"}
         title={save ? "Remove from saved" : "Add to save"}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition-all active:scale-95 ${
+        className={`inline-flex cursor-pointer items-center gap-0.5 rounded-full border px-2 py-1 text-sm font-semibold transition-all active:scale-95 ${
           save
             ? "border-gray-300 bg-gray-100 text-gray-700 hover:bg-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
             : "border-orange-200 bg-orange-50 text-orange-600 hover:border-orange-300 hover:bg-orange-100 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400 dark:hover:border-orange-500/40 dark:hover:bg-gray-700"
         }`}
       >
         {save ? (
-          <Icons.bookmarkCheck className="size-4" />
+          <Icons.bookmarkCheck className="size-3.5" />
         ) : (
-          <Icons.bookmark className="size-4" />
+          <Icons.bookmark className="size-3.5" />
         )}
 
         <span>{save ? "Saved" : title}</span>
@@ -67,12 +67,11 @@ export const addToSaveAction = async ({
       })
     }
 
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["postDetail", postId] }),
-      queryClient.invalidateQueries({
-        queryKey: ["recipes", "infinite"],
-      }),
-    ])
+    await queryClient.invalidateQueries({ queryKey: ["postDetail", postId] })
+    await queryClient.invalidateQueries({
+      queryKey: ["recipes", "infinite"],
+    })
+
     return null
   } catch (error) {
     if (error instanceof AxiosError) {

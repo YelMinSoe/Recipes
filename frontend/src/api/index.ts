@@ -1,5 +1,6 @@
-import axios from "axios"
+import axios, { AxiosError } from "axios"
 
+export { AxiosError }
 export const api = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
   headers: {

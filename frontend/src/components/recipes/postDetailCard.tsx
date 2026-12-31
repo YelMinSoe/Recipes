@@ -63,12 +63,15 @@ const PostDetailCard = ({ recipe }: RecipeDetailCardProps) => {
 
           {/* Actions */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <AddToLike />
+            <AddToLike
+              isLiked={recipe.likedBy.length === 1}
+              postId={recipe.id}
+            />
 
             {/* Save & Unsave */}
             <AddToSave
               title="Save recipe"
-              isSaved={recipe.savedBy.length > 0}
+              isSaved={recipe.savedBy.length === 1}
               postId={recipe.id}
             />
           </div>
