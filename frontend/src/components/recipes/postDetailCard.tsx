@@ -66,6 +66,7 @@ const PostDetailCard = ({ recipe }: RecipeDetailCardProps) => {
             <AddToLike
               isLiked={recipe.likedBy.length === 1}
               postId={recipe.id}
+              totalLikeCount={recipe._count.likedBy}
             />
 
             {/* Save & Unsave */}

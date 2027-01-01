@@ -8,9 +8,11 @@ import { toast } from "sonner"
 const AddToLike = ({
   isLiked,
   postId,
+  totalLikeCount,
 }: {
   isLiked: boolean
   postId: string
+  totalLikeCount: number
 }) => {
   const { mutate, isPending, variables } = useMutation({
     mutationFn: async (shouldLike: boolean) => {
@@ -21,18 +23,12 @@ const AddToLike = ({
       }
       return shouldLike
     },
+
     onError: (error) => {
       toast.error(
         error instanceof AxiosError
           ? error.response?.data?.message || "Action failed"
           : "Something went wrong"
-      )
-    },
-    onSuccess: (shouldLike) => {
-      toast.success(
-        shouldLike
-          ? "Recipe liked successfully!"
-          : "Recipe unliked successfully!"
       )
     },
     onSettled: async () => {
@@ -45,7 +41,10 @@ const AddToLike = ({
     },
   })
 
+  //   optimistic update ui
   const like = isPending ? variables : isLiked
+  const delta = like === isLiked ? 0 : like ? 1 : -1
+  const count = Math.max(0, totalLikeCount + delta)
 
   return (
     <Button
@@ -58,52 +57,9 @@ const AddToLike = ({
       ) : (
         <Icons.heart className="size-3.5" />
       )}
+      {count > 0 && <span>{count}</span>}
     </Button>
   )
 }
-
-// Action
-// export const addToLikeAction = async ({
-//   request,
-//   params,
-// }: ActionFunctionArgs) => {
-//   const postId = params.postId
-//   if (!postId) {
-//     throw new Error("No post id provided")
-//   }
-//   const formData = await request.formData()
-//   const shouldLike = formData.get("isLiked") === "true"
-//   try {
-//     if (shouldLike) {
-//       await api.post("/api/users/post-like/like", { postId })
-//     } else {
-//       await api.delete("/api/users/post-like/unlike", { data: { postId } })
-//     }
-//     // clear query caches
-//     await queryClient.invalidateQueries({ queryKey: ["postDetail", postId] })
-//     await queryClient.invalidateQueries({
-//       queryKey: ["recipes", "infinite"],
-//     })
-//     await queryClient.invalidateQueries({
-//       queryKey: ["recipes", "totalLike", postId],
-//     })
-//     return null
-//   } catch (error) {
-//     if (error instanceof AxiosError) {
-//       console.log(error.response?.data.message)
-//       return toast.error(error.response?.data.message || "Action failed")
-//     }
-//     return toast.error("Something went wrong when add to like or unlike")
-//   }
-// }
-
-// Loader
-// export const addToLikeLoader = async ({ params }: LoaderFunctionArgs) => {
-//   const postId = params.postId
-//   if (!postId) {
-//     throw new Error("No post id provided")
-//   }
-//   await queryClient.query(totalLikeInOnePost(postId))
-// }
 
 export default AddToLike

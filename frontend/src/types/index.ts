@@ -19,6 +19,9 @@ export interface RecipeDetailProps extends RecipeProps {
       userId: string
     },
   ]
+  _count: {
+    likedBy: number
+  }
   likedBy: [
     {
       userId: string

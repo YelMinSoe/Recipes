@@ -55,6 +55,7 @@ const PostCard = ({ recipe }: PostCardProps) => {
             <AddToLike
               isLiked={recipe.likedBy.length === 1}
               postId={recipe.id}
+              totalLikeCount={recipe._count.likedBy}
             />
             {/* Save & Unsave */}
             <AddToSave

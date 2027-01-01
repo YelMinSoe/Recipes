@@ -4,6 +4,7 @@ import { equal } from "node:assert";
 import { prisma, prismaExt } from "../lib/prisma";
 import { RecipeTypes, UpdateRecipeTypes } from "../types";
 import { errorResponse } from "../utils/errorResponse";
+import { PostOnLike } from "../../generated/prisma/browser";
 
 export const RecipeRepos = {
   buildRecipe: async (recipeData: RecipeTypes) => {
@@ -40,6 +41,11 @@ export const RecipeRepos = {
         title: true,
         content: true,
         ingredients: true,
+        _count: {
+          select: {
+            likedBy: true,
+          },
+        },
         image: {
           select: { path: true },
         },
@@ -65,6 +71,11 @@ export const RecipeRepos = {
         id: true,
         title: true,
         content: true,
+        _count: {
+          select: {
+            likedBy: true,
+          },
+        },
         ingredients: true,
         author: {
           select: {
